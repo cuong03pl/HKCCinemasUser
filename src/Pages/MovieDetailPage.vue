@@ -19,6 +19,8 @@
                     <FilmDetails />
                 </div>
                 <Cast />
+                <Trailer />
+                <SimilarFilm />
             </div>
     </div>
 </template>
@@ -29,9 +31,11 @@ import FilmDetails from '@/components/FilmDetails/FilmDetails.vue';
 import Images from '@/components/Images/Images.vue';
 import PlayIcon from '@/components/icons/PlayIcon.vue';
 import Cast from '@/components/Cast/Cast.vue';
+import Trailer from '@/components/Trailer/Trailer.vue';
+import SimilarFilm from '@/components/SimilarFilm/SimilarFilm.vue';
 
 export default {
-    components: { Button, Images, FilmDetails, Cast },
+    components: { Button, Images, FilmDetails, Cast, Trailer, SimilarFilm },
     data(){
         return {
             icon: {
