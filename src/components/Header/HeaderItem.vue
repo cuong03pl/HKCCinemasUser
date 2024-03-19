@@ -12,13 +12,6 @@ export default {
     title: String,
     icon: { type: [Object, Array], default: null } 
     
-  },
-  data(){
-    
-  },
-  mounted(){
-   
-    console.log(this.linkRouter);
   }
 }
 

@@ -6,7 +6,7 @@
       <Images
         fallBack={image.similarFilmFallBack}
         className="h-full w-full object-cover"
-        src='https://image.tmdb.org/t/p/original/nTPFkLUARmo1bYHfkfdNpRKgEOs.jpg'
+        src='https://film-app-three.vercel.app/movie/848538'
         alt=""
       />
       <div className="bg-gradient-to-r from-black to-transparent absolute top-0 right-0 left-0 bottom-0"></div>
