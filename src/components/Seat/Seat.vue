@@ -71,9 +71,14 @@
                     <span>Tạm tính</span>
                     <div class="text-[18px] font-bold">135.000đ</div>
                 </div>
-                <button class="py-[8px] px-[32px] bg-[#D82D8B] flex items-center font-bold text-white rounded-lg">
+                <button @click="handleOpenModal" class="py-[8px] px-[32px] bg-[#D82D8B] flex items-center font-bold text-white rounded-lg">
                     Mua vé
                 </button>
+                <Modal  ref="modal">
+                    <template v-slot:payment> 
+                        <Payment :handleCloseModal="handleCloseModal"/>
+                    </template>
+                </Modal>
             </div>
         </div>
    </div>
@@ -82,8 +87,10 @@
 <script>
 import ClearSeatIcon from '../icons/ClearSeatIcon.vue'
 import PrevIcon from '../icons/PrevIcon.vue'
+import Modal from '../Modal/Modal.vue'
+import Payment from '../Payment/Payment.vue'
 export default {
-  components: { PrevIcon, ClearSeatIcon },
+  components: { PrevIcon, ClearSeatIcon, Payment, Modal },
   props: {
     handleCloseModal: Function
   },
@@ -110,7 +117,13 @@ export default {
         },
         handleCLose(){
             this.handleCloseModal();
-        }
+        },
+        handleOpenModal(){
+           this.$refs.modal.handleOpenModal();
+        },
+        handleCloseModal(){
+           this.$refs.modal.handleCloseModal();
+        },
     }
 }
 </script>

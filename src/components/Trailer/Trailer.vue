@@ -1,11 +1,11 @@
 <template>
   <div className="mt-10">
       <h3 className="text-white font-bold text-xl mb-8">Trailer</h3>
-      <div className="flex gap-4">
+      <div className="flex gap-4 grid grid-cols-3">
         <iframe
-        v-for="(item, index) in 3"
+        v-for="(item, index) in trailers"
         :key="index"
-        src="https://www.youtube.com/embed/6woimEePu9w?si=Zm_1QWF9IcmtdZJp" 
+        :src="item.link" 
         width="100%"
         height="100%"
         frameborder="0"
@@ -17,8 +17,30 @@
 </template>
 
 <script>
-export default {
+import axios from 'axios';
 
+export default {
+  props: {
+      filmId: Number
+    },
+    data() {
+      return {
+        trailers : [],
+      }
+    },
+    mounted() {
+      this.getData();
+    },
+    methods: {
+      getData() {
+            axios.get(`https://localhost:7253/api/Trailers/${this.$route.params.id}`)
+                .then((res) => {
+                    this.trailers =  res.data;
+                    console.log(res.data);
+                } )
+                .catch((res) => console.log(res));
+      },
+    },
 }
 </script>
 

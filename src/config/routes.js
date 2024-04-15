@@ -8,7 +8,7 @@ export  const routes =   [
       component: DefaultLayout,
       children: [
         { path: "/", component: HomePage },
-        {path: "/movie", component: MovieDetailPage}
+        {path: "/movie/:id", component: MovieDetailPage}
       ]
     }
   ]

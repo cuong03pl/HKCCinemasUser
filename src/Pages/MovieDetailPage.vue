@@ -2,23 +2,23 @@
   <div class="w-full">
             <div class="relative">
                 <div class="h-[400px] bg-no-repeat bg-center bg-cover"
-                :style="{ backgroundImage: 'url(https://image.tmdb.org/t/p/original/ycnO0cjsAROSGJKuMODgRtWsHQw.jpg)'}" />
+                :style="{ backgroundImage: `url(https://localhost:7253/${this.filmData?.image})`}" />
             </div>
             <div class=" bg-[#06121E] w-full px-5 py-8">
                 <div class="flex">
                     <div class="mr-4">
-                        <Images
-                            class="min-w-[300px] object-cover mb-8"
-                            src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg"
+                        <img
+                            class="min-w-[300px] max-w-[300px] object-cover mb-8"
+                            :src=" `https://localhost:7253/${this.filmData?.image}`"
                             alt=""
                         />
                         <Button watchBtn @click="handleOpenModal"  title="Đặt vé">
                         </Button>
                     </div>
-                    <FilmDetails />
+                    <FilmDetails :data="this.filmData"/>
                 </div>
-                <Cast />
-                <Trailer />
+                <Cast :filmId="this.filmData?.id"/>
+                <Trailer  :filmId="this.filmData?.id" />
                 <SimilarFilm />
             </div>
             <Modal  ref="modal">
@@ -26,6 +26,7 @@
                    <Seat :handleCloseModal="handleCloseModal" />
                 </template>
             </Modal>
+            
     </div>
 </template>
 
@@ -39,11 +40,13 @@ import Trailer from '@/components/Trailer/Trailer.vue';
 import SimilarFilm from '@/components/SimilarFilm/SimilarFilm.vue';
 import Modal from '@/components/Modal/Modal.vue';
 import Seat from '@/components/Seat/Seat.vue';
+import axios from 'axios';
 
 export default {
     components: { Button, Images, FilmDetails, Cast, Trailer, SimilarFilm, Modal, Seat },
     data(){
         return {
+            filmData: Object,
             isModalOpen: false,
             icon: {
                 item: PlayIcon,
@@ -51,7 +54,18 @@ export default {
             }
         }
     },
+    mounted() {
+        this.getData();
+    },
     methods: {
+        getData() {
+            axios.get(`https://localhost:7253/api/Films/${this.$route.params.id}`)
+                .then((res) => {
+                    console.log(`https://localhost:7253/${res.data.image}`);
+                    this.filmData = res.data;
+                } )
+                .catch((res) => console.log(res));
+        },
         handleOpenModal(){
            this.$refs.modal.handleOpenModal();
         },
