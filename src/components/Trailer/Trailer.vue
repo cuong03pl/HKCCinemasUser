@@ -31,9 +31,14 @@ export default {
     mounted() {
       this.getData();
     },
+    watch: {
+      filmId(newFilmId, oldFilmId){
+        this.getData();
+      }
+    },
     methods: {
       getData() {
-            axios.get(`https://localhost:7253/api/Trailers/${this.$route.params.id}`)
+            axios.get(`https://localhost:7253/api/Trailers/${this.filmId}`)
                 .then((res) => {
                     this.trailers =  res.data;
                     console.log(res.data);

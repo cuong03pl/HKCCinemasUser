@@ -19,7 +19,7 @@
                 </div>
                 <Cast :filmId="this.filmData?.id"/>
                 <Trailer  :filmId="this.filmData?.id" />
-                <SimilarFilm />
+                <SimilarFilm :filmId="this.filmData?.id" />
             </div>
             <Modal  ref="modal">
                 <template v-slot:seat> 
@@ -51,16 +51,24 @@ export default {
             icon: {
                 item: PlayIcon,
                 class: "h-5 w-5"
-            }
+            },
+            filmId: this.$route.params.id
         }
     },
-    mounted() {
+    created() {
         this.getData();
+    },
+    watch: {
+        '$route.params.id': function(newValue, oldValue) {
+            this.filmId =  this.$route.params.id;
+            this.getData();
+        }
     },
     methods: {
         getData() {
             axios.get(`https://localhost:7253/api/Films/${this.$route.params.id}`)
                 .then((res) => {
+                    console.log(this.filmId);
                     console.log(`https://localhost:7253/${res.data.image}`);
                     this.filmData = res.data;
                 } )

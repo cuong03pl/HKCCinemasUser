@@ -44,9 +44,14 @@ export default defineComponent({
     mounted() {
       this.getData();
     },
+    watch: {
+      filmId(newFilmId, oldFilmId){
+        this.getData();
+      }
+    },
     methods: {
       getData() {
-            axios.get(`https://localhost:7253/api/Actors/getActorByFimlId/${this.$route.params.id}`)
+            axios.get(`https://localhost:7253/api/Actors/getActorByFimlId/${this.filmId}`)
                 .then((res) => {
                     this.casts =  res.data;
                 } )
