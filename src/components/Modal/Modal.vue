@@ -1,33 +1,33 @@
 <template>
- <Teleport to="body">
-    <div v-if="open" class="bg-[#36445cdf] fixed h-full w-full top-0 right-0 left-0 flex justify-center items-center z-[999]">
-        <slot  name="seat"></slot>
-        <slot  name="payment"></slot>
+  <Teleport to="body">
+    <div
+      v-if="open"
+      class="bg-[#36445cdf] fixed h-full w-full top-0 right-0 left-0 flex justify-center items-center z-[999]"
+    >
+      <slot name="seat"></slot>
+      <slot name="payment"></slot>
+      <slot name="notify"></slot>
     </div>
-  </Teleport> 
+  </Teleport>
 </template>
 
 <script>
 export default {
-    props: {
+  props: {},
+  data() {
+    return {
+      open: false,
+    };
+  },
+  methods: {
+    handleCloseModal() {
+      this.open = false;
     },
-    data() {
-        return {
-            open: false
-        }
+    handleOpenModal() {
+      this.open = true;
     },
-    methods: {
-        handleCloseModal(){
-            this.open = false
-        },
-        handleOpenModal(){
-            this.open = true
-        }
-    },
-
-}
+  },
+};
 </script>
 
-<style>
-
-</style>
+<style></style>
