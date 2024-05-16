@@ -102,7 +102,7 @@ export default {
   },
   methods: {
     handleLogin() {
-      var formData = new FormData();
+      const formData = new FormData();
       formData.append("username", this.username);
       formData.append("password", this.password);
       console.log(this.username);

@@ -29,11 +29,9 @@ export default {
   },
   mounted() {
     this.GetCurrentUser();
-    console.log(randomAvatar());
   },
   methods: {
     GetCurrentUser() {
-      console.log(localStorage.getItem("token"));
       axios
         .get("https://localhost:7253/api/Account/profile", {
           headers: {
@@ -42,7 +40,6 @@ export default {
         })
         .then((res) => {
           this.currentUser = res.data;
-          console.log(this.currentUser);
         })
         .catch((err) => {
           console.log(err);
