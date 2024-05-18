@@ -105,8 +105,6 @@ export default {
       const formData = new FormData();
       formData.append("username", this.username);
       formData.append("password", this.password);
-      console.log(this.username);
-      console.log(this.password);
       axios
         .post("https://localhost:7253/api/Account/login", formData, {
           headers: { "Content-Type": "multipart/form-data" },
@@ -114,19 +112,14 @@ export default {
         .then((res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};
-          console.log(res);
           if (res.status == 200) {
             localStorage.setItem("token", res.data);
             this.message = "Đăng nhập thành công";
-            console.log(res);
             // router.push({ name: "home" });
           }
         })
         .catch((err) => {
-          console.log(err);
           if (err.response.status == 401) {
-            console.log(123);
-            console.log(err);
             this.message = "Username hoặc mật khẩu không chính xác";
             this.$refs.modal.handleOpenModal();
           }

@@ -180,8 +180,6 @@ export default {
           this.$refs.modal.handleOpenModal();
           this.errors = {};
           this.message = res.data;
-          console.log(res.data);
-          console.log(res);
         })
         .catch((err) => (this.errors = err.response.data.errors));
     },

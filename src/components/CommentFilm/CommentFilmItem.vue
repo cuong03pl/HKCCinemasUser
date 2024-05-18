@@ -2,8 +2,7 @@
   <div className="flex ml-2 mt-4  ">
     <Images
       class="rounded-[50%] h-[40px] w-[40px] object-cover"
-      :src="randomAvatar()"
-      :fallBack="image?.actingFallBack"
+      :src="`${this.user?.avatar}`"
     ></Images>
 
     <div className="flex flex-col   text-textPrimary w-full ml-[20px]">
@@ -11,7 +10,7 @@
         className="bg-[#8b7b7b3b] w-full px-5 py-2 rounded-3xl flex justify-between"
       >
         <div class="">
-          <div>{{ user.userName }}</div>
+          <div>{{ this.user?.userName }}</div>
           <div className="text-[#ccc]">{{ this.data.content }}</div>
         </div>
         <div class="opacity-60">{{ this.convertTime(this.data.time) }}</div>
@@ -32,24 +31,31 @@ export default {
   },
   data() {
     return {
-      user: {},
+      user: null,
     };
   },
+  watch: {
+    data: {
+      handler: "getUser",
+      immediate: true,
+    },
+  },
   mounted() {
-    console.log(this.data);
-    this.getUserName();
+    this.getUser();
   },
   methods: {
-    getUserName() {
-      axios
-        .get(
+    async getUser() {
+      try {
+        const response = await axios.get(
           `https://localhost:7253/api/Users/getUserById/${this.data?.userID}`
-        )
-        .then((res) => {
-          this.user = res.data;
-        })
-        .catch((err) => console.log(err));
+        );
+        this.user = response?.data;
+      } catch (error) {
+        this.error = "Failed to fetch data";
+        console.error(error);
+      }
     },
+
     randomAvatar,
     convertTime,
   },

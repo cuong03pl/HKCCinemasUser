@@ -4,7 +4,7 @@
     <div className="flex items-center h-[80px] py-5">
       <Images
         class="rounded-[50%] h-[48px] w-[48px]"
-        src=""
+        :src="this.currentUser?.avatar"
         :fallBack="image?.actingFallBack"
       ></Images>
       <input
@@ -66,7 +66,6 @@ export default {
           },
         })
         .then((res) => {
-          console.log(res);
           this.currentUser = res.data;
         })
         .catch((err) => {
@@ -74,7 +73,6 @@ export default {
         });
     },
     createComment() {
-      console.log(this.currentUser);
       const formData = new FormData();
       formData.append("content", this.comment_input);
       formData.append("userID", this.currentUser.id);

@@ -2,10 +2,10 @@
   <div className="flex items-center justify-end mb-5 w-full ">
     <div v-if="currentUser" className="flex items-center">
       <span className="mr-2 text-base text-textPrimary">
-        {{ currentUser.userName }}
+        {{ this.currentUser.userName }}
       </span>
       <Images
-        :src="randomAvatar()"
+        :src="this.currentUser.avatar"
         alt=""
         className="w-[30px] cursor-pointer h-[30px] rounded-[50%]"
       />
