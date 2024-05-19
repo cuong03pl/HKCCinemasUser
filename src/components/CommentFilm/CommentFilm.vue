@@ -21,6 +21,8 @@
         v-for="(item, index) in comments"
         :data="item"
         :key="index"
+        :currentUserID="currentUser?.id"
+        @getData="getData"
       />
     </div>
   </div>
@@ -31,8 +33,9 @@ import Images from "../Images/Images.vue";
 import SubmitIcon from "../icons/SubmitIcon.vue";
 import CommentFilmItem from "./CommentFilmItem.vue";
 import axios from "axios";
+import Menu from "../Menu/Menu.vue";
 export default {
-  components: { CommentFilmItem, SubmitIcon, Images },
+  components: { CommentFilmItem, SubmitIcon, Images, Menu },
   props: {
     filmId: Number,
   },
@@ -54,6 +57,7 @@ export default {
   },
   methods: {
     getData() {
+      console.log(123);
       axios
         .get(`https://localhost:7253/getcommentbyfilmid/${this.filmId}`)
         .then((res) => (this.comments = res.data));
@@ -66,6 +70,7 @@ export default {
           },
         })
         .then((res) => {
+          console.log(res);
           this.currentUser = res.data;
         })
         .catch((err) => {
