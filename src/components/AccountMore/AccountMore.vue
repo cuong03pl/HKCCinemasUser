@@ -1,15 +1,27 @@
 <template>
-  <div className="flex items-center justify-end mb-5 w-full ">
-    <div v-if="currentUser" className="flex items-center">
-      <span className="mr-2 text-base text-textPrimary">
-        {{ this.currentUser.userName }}
-      </span>
-      <Images
-        :src="this.currentUser.avatar"
-        alt=""
-        className="w-[30px] cursor-pointer h-[30px] rounded-[50%]"
-      />
-    </div>
+  <div className="flex items-center w-full ">
+    <Tippy
+      v-if="currentUser"
+      class="min-w-[40px] cursor-pointer"
+      ref="tooltip"
+      trigger="click"
+      interactive="true"
+      placement="bottom"
+    >
+      <div className="flex items-center">
+        <span className="mr-2 text-base text-textPrimary">
+          {{ this.currentUser.userName }}
+        </span>
+        <Images
+          :src="this.currentUser.avatar"
+          alt=""
+          className="w-[30px] cursor-pointer h-[30px] rounded-[50%]"
+        />
+      </div>
+      <template #content>
+        <Menu :data="this.menuDataUser" />
+      </template>
+    </Tippy>
 
     <Button v-if="!currentUser" loginBtn to="/login" title="Đăng nhập"></Button>
   </div>
@@ -20,11 +32,44 @@ import Images from "../Images/Images.vue";
 import Button from "../Button/Button.vue";
 import axios from "axios";
 import { randomAvatar } from "../../config/functions";
+import { Tippy } from "vue-tippy";
+import Menu from "../Menu/Menu.vue";
+import UserIcon from "../icons/UserIcon.vue";
+import LogoutIcon from "../icons/LogoutIcon.vue";
+import FavouriteIcon from "../icons/FavouriteIcon.vue";
 export default {
-  components: { Images, Button },
+  components: { Images, Button, Tippy, Menu, UserIcon },
   data() {
     return {
       currentUser: undefined,
+      menuDataUser: [
+        {
+          title: "Tài khoản",
+          to: "/account",
+          icon: {
+            item: UserIcon,
+            class: "h-5 w-5",
+          },
+        },
+        {
+          title: "Yêu thích",
+          to: null,
+          icon: {
+            item: FavouriteIcon,
+            class: "h-5 w-5",
+          },
+        },
+        {
+          title: "Đăng xuất",
+          to: null,
+          icon: {
+            item: LogoutIcon,
+            class: "h-5 w-5",
+          },
+          action: this.handleLogOut,
+        },
+      ],
+      userMenuData: [{}],
     };
   },
   mounted() {
@@ -46,6 +91,10 @@ export default {
         });
     },
     randomAvatar,
+    handleLogOut() {
+      localStorage.removeItem("token");
+      window.location.reload(true);
+    },
   },
 };
 </script>

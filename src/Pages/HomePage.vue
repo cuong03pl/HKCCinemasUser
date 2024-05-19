@@ -1,5 +1,5 @@
 <template>
-  <div className="w-full h-full pb-6  bg-bgPrimary">
+  <div className="max-w-[1152px] w-full  h-full pb-6  bg-bgPrimary">
     <div className="mx-8 mt-6">
       <div className="w-full relative h-[400px] ">
         <Banner />

@@ -1,25 +1,21 @@
 <template>
-    <div class="flex  bg-bgPrimary h-full">
-        <Header></Header>
-        <div class="flex justify-between w-full">
-          <router-view></router-view>
-          <RightBar />
-        </div>
+  <div class="bg-bgPrimary h-full">
+    <Header></Header>
+    <div class="flex justify-center">
+      <router-view></router-view>
     </div>
-  </template>
-  
+  </div>
+</template>
 
 <script>
-import Header from '@/components/Header/Header.vue';
-import RightBar from './Component/RightBar/RightBar.vue';
-  export default {
-    components: {
+import Header from "@/components/Header/Header.vue";
+import RightBar from "./Component/RightBar/RightBar.vue";
+export default {
+  components: {
     Header,
-    RightBar
-}
-  }
-  </script>
-  
-  <style>
-  
-  </style>
+    RightBar,
+  },
+};
+</script>
+
+<style></style>

@@ -62,7 +62,7 @@ export default {
         {
           title: "Xóa",
           to: null,
-          actions: this.handleDeleteComment,
+          action: this.handleDeleteComment,
         },
         {
           title: "Sửa",
@@ -73,7 +73,6 @@ export default {
         {
           title: "Báo cáo",
           to: null,
-          // actions: handleDeleteComment(),
         },
       ],
       isCommentUser: false,
