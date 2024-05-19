@@ -7,6 +7,9 @@
     </router-link>
     <div className="flex items-center gap-10">
       <HeaderItem to="/" title="Trang Chủ"> </HeaderItem>
+      <HeaderItem to="/" title="Phim đang chiếu"> </HeaderItem>
+      <HeaderItem to="/" title="Phim sắp ra mắt"> </HeaderItem>
+      <HeaderItem to="/" title="Rạp chiếu"> </HeaderItem>
       <Search />
     </div>
     <div class="">

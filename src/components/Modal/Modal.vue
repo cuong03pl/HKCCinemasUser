@@ -7,6 +7,7 @@
       <slot name="seat"></slot>
       <slot name="payment"></slot>
       <slot name="notify"></slot>
+      <slot name="trailer"></slot>
     </div>
   </Teleport>
 </template>

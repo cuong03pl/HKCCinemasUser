@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full">
+  <div class="max-w-[1152px] w-full h-full">
     <div class="relative">
       <div
         class="h-[400px] bg-no-repeat bg-center bg-cover"

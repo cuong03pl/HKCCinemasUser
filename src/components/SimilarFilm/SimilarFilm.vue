@@ -13,26 +13,7 @@
         :key="index"
         class="!w-[175px] select-none"
       >
-        <router-link
-          :to="`/movie/${item.id}`"
-          class="w-[185px] flex flex-col items-center mt-3 overflow-hidden relative hover:scale-105 hover:brightness-110 transition duration-300"
-        >
-          <Images
-            class="object-cover rounded-xl max-h-[150px]"
-            :src="`https://localhost:7253/${item?.image}`"
-            alt=""
-          ></Images>
-          <p
-            class="text-[#dbdbdb] text-lg font-semibold text-center max-h-[56px] line-clamp-2"
-          >
-            {{ item.title }}
-          </p>
-          <rate-film
-            small
-            :size-icon="'h-3 w-3'"
-            :data="item?.vote_average"
-          ></rate-film>
-        </router-link>
+        <FilmItem :data="item" />
       </SwiperSlide>
     </Swiper>
   </div>
@@ -47,6 +28,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import Images from "../Images/Images.vue";
 import axios from "axios";
+import FilmItem from "../FilmList/FilmItem.vue";
 
 export default defineComponent({
   name: "swiper-example-loop",
@@ -56,6 +38,7 @@ export default defineComponent({
     Swiper,
     SwiperSlide,
     Images,
+    FilmItem,
   },
   setup() {
     return {
