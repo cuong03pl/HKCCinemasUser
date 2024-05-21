@@ -4,6 +4,7 @@ import LoginPage from "@/Pages/LoginPage.vue"
 import RegisterPage from "@/Pages/RegisterPage.vue"
 import DefaultLayout from "@/Layout/DefaultLayout.vue"
 import NowShowingPage from "@/Pages/NowShowingPage.vue"
+import CinemasPage from "@/Pages/CinemasPage.vue"
 
 export  const routes =   [
     {
@@ -12,7 +13,8 @@ export  const routes =   [
       children: [
         { path: "/", component: HomePage, name: "home" },
         {path: "/movie/:id", component: MovieDetailPage},
-        {path: "/nowshowing", component: NowShowingPage}
+        {path: "/nowshowing", component: NowShowingPage},
+        {path: "/cinemas", component: CinemasPage}
       ]
     },
     {path: "/login", component: LoginPage,},

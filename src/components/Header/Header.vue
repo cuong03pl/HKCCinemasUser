@@ -9,7 +9,7 @@
       <HeaderItem to="/" title="Trang Chủ"> </HeaderItem>
       <HeaderItem to="/nowshowing" title="Phim đang chiếu"> </HeaderItem>
       <HeaderItem to="/" title="Phim sắp ra mắt"> </HeaderItem>
-      <HeaderItem to="/" title="Rạp chiếu"> </HeaderItem>
+      <HeaderItem to="/cinemas" title="Rạp chiếu"> </HeaderItem>
       <Search />
     </div>
     <div class="">
