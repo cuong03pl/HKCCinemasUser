@@ -24,40 +24,8 @@
 
     <!-- content -->
     <div class="grid grid-cols-5 gap-4">
-      <div class="flex justify-center" v-for="(item, key) in 10" :key="key">
-        <div class="">
-          <div className="w-[175px] flex flex-col items-center mt-6 ">
-            <div class="relative">
-              <router-link to="/">
-                <Images
-                  className="object-cover rounded-xl min-h-[260px] overflow-hidden  hover:scale-95 hover:brightness-110 transition duration-300"
-                  src="https://homepage.momocdn.net/cinema/s256x384/momo-cdn-api-220615130929-637908953699678697.jpg"
-                  alt=""
-                />
-              </router-link>
-              <div class="absolute top-[40%] left-[40%] select-none">
-                <PauseCircleIcon class="w-10 h-10 cursor-pointer" />
-              </div>
-            </div>
-
-            <router-link to="/">
-              <span
-                className="flex text-left w-full mt-2 font-semibold text-lg max-h-[56px] line-clamp-2 text-[#262626] hover:text-[#5985FF]"
-              >
-                test
-              </span>
-            </router-link>
-            <!-- <Rating sizeIcon="h-4 w-4" :data="data?.rating" /> -->
-          </div>
-        </div>
-        <!-- <Modal ref="modal">
-            <template v-slot:trailer>
-              <TrailerModal
-                :filmId="data.id"
-                @handleCloseModal="handleCloseModal"
-              />
-            </template>
-          </Modal> -->
+      <div class="flex justify-center" v-for="(item, key) in films" :key="key">
+        <FilmItem :data="item" />
       </div>
     </div>
     <!-- pagination -->
@@ -73,6 +41,8 @@ import Images from "@/components/Images/Images.vue";
 import PauseCircleIcon from "@/components/icons/PauseCircleIcon.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import SearchIcon from "@/components/icons/SearchIcon.vue";
+import FilmItem from "@/components/FilmList/FilmItem.vue";
+import axios from "axios";
 
 export default {
   components: {
@@ -80,6 +50,24 @@ export default {
     PauseCircleIcon,
     Pagination,
     SearchIcon,
+    FilmItem,
+  },
+  data() {
+    return {
+      films: [],
+    };
+  },
+  created() {
+    this.getData();
+  },
+  methods: {
+    getData() {
+      axios
+        .get(`https://localhost:7253/api/Films/getNowShowingFilms`)
+        .then((res) => {
+          this.films = res.data;
+        });
+    },
   },
 };
 </script>

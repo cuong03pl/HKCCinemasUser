@@ -1,17 +1,17 @@
 <template>
-  <div className="flex ml-2 mt-4 gap-2">
+  <div class="flex ml-2 mt-4 gap-2">
     <Images
       class="rounded-[50%] h-[40px] w-[40px] object-cover"
       :src="`${this.user?.avatar}`"
     ></Images>
 
-    <div className="flex flex-col   text-textPrimary w-full ">
+    <div class="flex flex-col text-textPrimary w-full">
       <div
-        className="bg-[#8b7b7b3b] w-full px-5 py-2 rounded-3xl flex justify-between"
+        class="bg-[#8b7b7b3b] w-full px-5 py-2 rounded-3xl flex justify-between"
       >
         <div class="">
           <div>{{ this.user?.userName }}</div>
-          <div className="text-[#ccc]">{{ this.data.content }}</div>
+          <div class="text-[#ccc]">{{ this.data.content }}</div>
         </div>
         <div class="opacity-60">{{ this.convertTime(this.data.time) }}</div>
       </div>

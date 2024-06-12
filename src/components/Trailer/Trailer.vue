@@ -1,7 +1,7 @@
 <template>
-  <div className="mt-10">
-    <h3 className="text-white font-bold text-xl mb-8">Trailer</h3>
-    <div className="flex gap-4 grid grid-cols-3">
+  <div class="mt-10">
+    <h3 class="text-white font-bold text-xl mb-8">Trailer</h3>
+    <div class="flex gap-4 grid grid-cols-3">
       <iframe
         v-for="(item, index) in trailers"
         :key="index"

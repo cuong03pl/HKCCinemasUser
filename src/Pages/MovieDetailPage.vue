@@ -16,7 +16,7 @@
             :src="`https://localhost:7253/${this.filmData?.image}`"
             alt=""
           />
-          <Button watchBtn @click="handleOpenModal" title="Đặt vé"> </Button>
+          <!-- <Button watchBtn @click="handleOpenModal" title="Đặt vé"> </Button> -->
         </div>
         <FilmDetails :data="this.filmData" />
       </div>
@@ -25,11 +25,11 @@
       <SimilarFilm :filmId="this.filmData?.id" />
       <CommentFilm :filmId="this.filmData?.id" />
     </div>
-    <Modal ref="modal">
+    <!-- <Modal ref="modal">
       <template v-slot:seat>
         <Seat :handleCloseModal="handleCloseModal" />
       </template>
-    </Modal>
+    </Modal> -->
   </div>
 </template>
 

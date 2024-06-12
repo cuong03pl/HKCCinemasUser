@@ -1,10 +1,10 @@
 <template>
   <div class="">
-    <div className="w-[175px] flex flex-col items-center mt-6 ">
+    <div class="w-[175px] flex flex-col items-center mt-6">
       <div class="relative">
         <router-link :to="`/movie/${this.data.id}`">
           <Images
-            className="object-cover rounded-xl min-h-[260px] overflow-hidden  hover:scale-95 hover:brightness-110 transition duration-300"
+            class="object-cover rounded-xl min-h-[260px] overflow-hidden hover:scale-95 hover:brightness-110 transition duration-300"
             :src="`https://localhost:7253/${this.data.image}`"
             alt=""
           />
@@ -19,7 +19,7 @@
 
       <router-link :to="`/movie/${this.data.id}`">
         <span
-          className="flex text-left w-full mt-2 font-semibold text-lg max-h-[56px] line-clamp-2 text-[#262626] hover:text-[#5985FF]"
+          class="flex text-left w-full mt-2 font-semibold text-lg max-h-[56px] line-clamp-2 text-[#262626] hover:text-[#5985FF]"
         >
           {{ this.data.title }}
         </span>

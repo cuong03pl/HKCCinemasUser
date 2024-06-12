@@ -1,0 +1,155 @@
+<template>
+  <div class="block w-full px-4 py-4 text-left">
+    <div class="grid grid-cols-4 gap-4 gap-4">
+      <div class="col-span-1">
+        <div class="w-full">
+          <img
+            :src="`https://localhost:7253/${data?.film?.image}`"
+            class="h-full w-full object-cover object-center max-w-[120px]"
+          />
+        </div>
+      </div>
+      <div class="col-span-3">
+        <div class="">
+          <div
+            class="mb-1 flex origin-left scale-90 flex-row flex-nowrap space-x-2"
+          >
+            <div
+              class="jsx-eac8bcf445f41f1d inline-flex h-5 items-center justify-center rounded-sm bg-opacity-80 px-1 text-xs font-semibold text-white text-opacity-95 cinema-rate-yellow"
+              style="min-width: 20px"
+            >
+              13+
+            </div>
+          </div>
+          <div class="font-semibold text-gray-800">
+            <a
+              class=""
+              href="/cinema/kingdom-of-the-planet-of-the-apes-23705"
+              >{{ data?.film?.title }}</a
+            >
+          </div>
+          <div class="flex mt-1">
+            <div
+              class="text-[13px] font-thin text-gray-400"
+              v-for="(item, index) in categoryFilms"
+              :key="index"
+            >
+              {{ item?.name
+              }}<span v-if="index < categoryFilms.length - 1">, </span>
+            </div>
+          </div>
+        </div>
+        <div class=" ">
+          <div class="mb-4 mt-4">
+            <div class="mb-2 text-sm font-semibold">2D Phụ đề</div>
+            <div class="flex justify-between">
+              <div
+                class="flex items-center whitespace-nowrap rounded-md border border-sky-400 bg-sky-100/5 px-2 py-1 text-center text-sky-600"
+              >
+                <strong class="text-md font-semibold">{{
+                  convertTimeSpan(data.startTime)
+                }}</strong>
+                ~ {{ convertTimeSpan(data?.endTime) }}
+              </div>
+              <div class="">
+                <Button watchBtn @click="handleOpenModal(data)" title="Đặt vé">
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <Modal ref="modal">
+    <template v-slot:seat>
+      <Seat
+        :handleCloseModal="handleCloseModal"
+        :data="data"
+        :seats="seats"
+        :ticket="ticket"
+      />
+    </template>
+  </Modal>
+</template>
+
+<script>
+import { convertTime, convertTimeSpan } from "@/config/functions";
+import Modal from "../Modal/Modal.vue";
+import Seat from "../Seat/Seat.vue";
+import axios from "axios";
+import Button from "../Button/Button.vue";
+
+export default {
+  components: { Modal, Seat, Button },
+  props: {
+    data: {},
+  },
+  created() {
+    this.getCategoryFilm();
+    this.getSeatByRoomId();
+    this.getSchedule();
+    this.getTicketBySchuduleId();
+  },
+  data() {
+    return {
+      categoryFilms: [],
+      seats: [],
+      ticket: null,
+      scheduleId: null,
+    };
+  },
+  methods: {
+    handleOpenModal(data) {
+      this.$refs.modal.handleOpenModal();
+    },
+    handleCloseModal() {
+      this.$refs.modal.handleCloseModal();
+    },
+
+    getCategoryFilm() {
+      axios
+        .get(
+          `https://localhost:7253/api/Categories/getAllCategoriesByFilmId/${this.data?.film?.id}`
+        )
+        .then((res) => {
+          this.categoryFilms = res.data;
+        });
+    },
+    getSeatByRoomId() {
+      axios
+        .get(
+          `https://localhost:7253/GetSeatByRoomId/${this?.data.roomId}/${this?.data.cinemasId}`
+        )
+        .then((res) => {
+          this.seats = res.data;
+        });
+    },
+    getTicketBySchuduleId() {
+      axios
+        .get(
+          `https://localhost:7253/api/Tickets/GetTicketByScheduleId/${this?.data.id}`
+        )
+        .then((res) => {
+          this.ticket = res.data;
+        });
+    },
+    async getSchedule() {
+      try {
+        const response = await axios.get(
+          `https://localhost:7253/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data.showDateId}/${this?.data.cinemasId}/${this?.data.filmId}`
+        );
+        this.scheduleId = response.id;
+      } catch (error) {
+        this.error = "Failed to fetch data";
+        console.error(error);
+      }
+    },
+
+    convertTime,
+    convertTimeSpan,
+  },
+};
+</script>
+
+<style></style>

@@ -115,7 +115,8 @@ export default {
           if (res.status == 200) {
             localStorage.setItem("token", res.data);
             this.message = "Đăng nhập thành công";
-            // router.push({ name: "home" });
+            this.GetCurrentUser();
+            this.$router.push({ name: "home" });
           }
         })
         .catch((err) => {
@@ -125,6 +126,23 @@ export default {
           }
         });
     },
+
+    GetCurrentUser() {
+      axios
+        .get("https://localhost:7253/api/Account/profile", {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
+          },
+        })
+        .then((res) => {
+          this.currentUser = res.data;
+          this.$store.commit("setUser", res.data);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
+
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
     },

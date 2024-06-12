@@ -1,10 +1,10 @@
 <template>
-  <div className="max-w-[1152px] w-full  h-full pb-6  bg-bgPrimary">
-    <div className="mx-8 mt-6">
-      <div className="w-full relative h-[400px] ">
+  <div class="max-w-[1152px] w-full h-full pb-6 bg-bgPrimary">
+    <div class="mx-8 mt-6">
+      <div class="w-full relative h-[400px]">
         <Banner />
       </div>
-      <div className="relative  mt-7">
+      <div class="relative mt-7">
         <FilmList
           class="h-[400px]"
           params="getNowShowingFilms"
@@ -24,8 +24,17 @@
 <script>
 import Banner from "@/components/Banner/Banner.vue";
 import FilmList from "@/components/FilmList/FilmList.vue";
+
 export default {
   components: { Banner, FilmList },
+  computed: {
+    user() {
+      return this.$store.state.user;
+    },
+  },
+  mounted() {
+    console.log(this.user);
+  },
 };
 </script>
 

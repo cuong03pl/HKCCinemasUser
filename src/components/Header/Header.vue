@@ -2,13 +2,13 @@
   <div
     class="bg-bgPrimary sticky top-0 px-5 py-4 flex justify-between z-[1000000]"
   >
-    <router-link to="/" className="flex items-center justify-center ">
+    <router-link to="/" class="flex items-center justify-center">
       <Logo class="h-[45px] w-[165px] fill-[#e50914]"></Logo>
     </router-link>
-    <div className="flex items-center gap-10">
+    <div class="flex items-center gap-10">
       <HeaderItem to="/" title="Trang Chủ"> </HeaderItem>
       <HeaderItem to="/nowshowing" title="Phim đang chiếu"> </HeaderItem>
-      <HeaderItem to="/" title="Phim sắp ra mắt"> </HeaderItem>
+      <HeaderItem to="/upcoming" title="Phim sắp ra mắt"> </HeaderItem>
       <HeaderItem to="/cinemas" title="Rạp chiếu"> </HeaderItem>
       <Search />
     </div>

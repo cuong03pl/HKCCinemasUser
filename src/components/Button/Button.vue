@@ -47,11 +47,12 @@ export default {
 }
 
 .watchBtn {
-  padding: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
   width: 100%;
   background: #dd003f;
   text-transform: uppercase;
-  font-size: 18px;
+  font-size: 16px;
   color: white;
   display: flex;
   justify-content: center;
@@ -60,7 +61,6 @@ export default {
 
 .watchBtn span {
   text-align: center;
-  margin-left: 12px;
 }
 
 .favouriteBtn {

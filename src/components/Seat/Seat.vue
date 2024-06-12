@@ -1,133 +1,241 @@
 <template>
-   <div  class="rounded-xl w-[900px]">
-        <!-- header -->
-        <div class="bg-[pink] flex justify-between px-[16px] py-[12px]"> 
-            <PrevIcon @click="handleCLose" class=" left-3 h-6 shrink-0 cursor-pointer text-white transition-all hover:opacity-70"/>
-            <div class="text-white font-bold text-[16px]" >Mua vé xem phim</div>
-            <div></div>
+  <div class="rounded-xl w-[900px]">
+    <!-- header -->
+    <div class="bg-[pink] flex justify-between px-[16px] py-[12px]">
+      <PrevIcon
+        @click="handleCLose"
+        class="left-3 h-6 shrink-0 cursor-pointer text-white transition-all hover:opacity-70"
+      />
+      <div class="text-white font-bold text-[16px]">Mua vé xem phim</div>
+      <div></div>
+    </div>
+    <!-- seat -->
+    <div class="flex flex-col justify-center items-center py-8 bg-black">
+      <!-- man hinh -->
+      <div class="flex flex-col">
+        <div class="w-[256px] h-[4px] bg-white"></div>
+        <div class="text-center text-white">Màn hình</div>
+      </div>
+      <!-- cho ngoi -->
+      <div>
+        <div class="mt-3 grid grid-cols-10 gap-2">
+          <Button
+            @click="handleListSeat(item)"
+            :value="item"
+            :class="{
+              'bg-[#722ed1] w-[30px] h-[30px] text-white rounded-lg': true,
+              'opacity-60': seatArray.includes(`${item.name}`),
+            }"
+            v-for="(item, index) in seats"
+            :key="index"
+            :title="item.name"
+          >
+          </Button>
         </div>
-        <!-- seat -->
-        <div class="flex flex-col justify-center items-center py-8 bg-black">
-            <!-- man hinh -->
-            <div class="flex flex-col">
-                <div class="w-[256px] h-[4px] bg-white"></div>
-                <div class="text-center text-white">Màn hình</div>
-            </div>
-            <!-- cho ngoi -->
-            <div>
-                <div v-for="(name, index) in ['A', 'B', 'C']" :key="index" class="">
-                    <div class="mt-3 flex gap-2">
-                        <button  @click="handleListSeat(`${name}${item}`)" :value="name" 
-                        :class="{'bg-[#722ed1] w-[30px] h-[30px] text-white rounded-lg': true, 'opacity-60': seatArray.includes(`${name}${item}`)}"  
-                        v-for="(item, index) in 10" :key="index" > {{ `${name}${item}` }} </button>
-                    </div>
-                </div>
-            </div>
-            <!-- thong tin cac ghe -->
-            <div class="flex gap-6 mt-4">
-                <div class="flex items-center gap-2">
-                    <div class="bg-[#404040] w-[16px] h-[16px] rounded-md"> </div>
-                    <span class="text-white">Đã đặt</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="bg-[#722ed1] w-[16px] h-[16px] rounded-md"> </div>
-                    <span class="text-white">Ghế thường</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="bg-[#f5222d] w-[16px] h-[16px] rounded-md"> </div>
-                    <span class="text-white">Ghế VIP</span>
-                </div>
-            </div>
+      </div>
+      <!-- thong tin cac ghe -->
+      <div class="flex gap-6 mt-4">
+        <div class="flex items-center gap-2">
+          <div class="bg-[#404040] w-[16px] h-[16px] rounded-md"></div>
+          <span class="text-white">Đã đặt</span>
         </div>
-        <!-- thong tin phim + tong tien -->
-        <div class="bg-white p-[16px]">
-            <!-- ten phim + do tuoi -->
-            <div class="flex mb-[4px]">
-                <div class="bg-[#9b2020] min-w-[20px] text-[12px] text-white px-[8px] font-bold flex items-center" > C18 </div>
-                <div class="uppercase text-[16px] text-[#262626] font-bold ml-[8px]"> Mai </div>
-            </div>
-            <!-- thong tin suat chieu -->
-            <div class="flex text-[#F97316] text-[13px]">
-                2:15 ~ 14:46 · Hôm nay, 13/03 · Phòng chiếu P5 · 2D Phụ đề
-            </div>
-            <!-- cho ngoi da chon-->
-            <div class="border-solid border-y  border-[#ccc] py-[6px] h-[50px]">
-                <div class="flex justify-between items-center h-full">
-                    <div class="flex items-center">Chỗ ngồi</div>
-                    <div v-if="seatArray.length > 0" class="flex items-center space-x-2 rounded-lg border border-gray-200 px-3 py-1">
-                        <div class=" max-w-[700px]  !truncate">  
-                            <!-- <div class="flex gap-1"> -->
-                                <span class="mr-1" v-for="(item, index) in seatArray" :key="index" >{{ item }}<span v-if="seatArray.length > 1 && (index) < seatArray.length - 1">,</span> </span>
-                            <!-- </div> -->
-                        </div>
-                        <ClearSeatIcon @click="handleRemoveSeat" />
-                    </div>
-                </div>
-
-            </div>
-            <!-- tong tien + thanh toan -->
-            <div class="flex justify-between items-center pt-[12px]">
-                <div class="">
-                    <span>Tạm tính</span>
-                    <div class="text-[18px] font-bold">135.000đ</div>
-                </div>
-                <button @click="handleOpenModal" class="py-[8px] px-[32px] bg-[#D82D8B] flex items-center font-bold text-white rounded-lg">
-                    Mua vé
-                </button>
-                <Modal  ref="modal">
-                    <template v-slot:payment> 
-                        <Payment :handleCloseModal="handleCloseModal"/>
-                    </template>
-                </Modal>
-            </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-[#722ed1] w-[16px] h-[16px] rounded-md"></div>
+          <span class="text-white">Ghế thường</span>
         </div>
-   </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-[#f5222d] w-[16px] h-[16px] rounded-md"></div>
+          <span class="text-white">Ghế VIP</span>
+        </div>
+      </div>
+    </div>
+    <!-- thong tin phim + tong tien -->
+    <div class="bg-white p-[16px]">
+      <!-- ten phim + do tuoi -->
+      <div class="flex mb-[4px]">
+        <div
+          class="bg-[#9b2020] min-w-[20px] text-[12px] text-white px-[8px] font-bold flex items-center"
+        >
+          C18
+        </div>
+        <div class="uppercase text-[16px] text-[#262626] font-bold ml-[8px]">
+          {{ data?.film.title }}
+        </div>
+      </div>
+      <!-- thong tin suat chieu -->
+      <div class="flex text-[#F97316] text-[13px]">
+        {{ convertTimeSpan(data?.startTime) }} ~
+        {{ convertTimeSpan(data?.endTime) }} · {{ convertTime(showDate) }} ·
+        Phòng chiếu {{ room?.name }} · 2D Phụ đề
+      </div>
+      <!-- cho ngoi da chon-->
+      <div class="border-solid border-y border-[#ccc] py-[6px] h-[50px]">
+        <div class="flex justify-between items-center h-full">
+          <div class="flex items-center">Chỗ ngồi</div>
+          <div
+            v-if="seatArray.length > 0"
+            class="flex items-center space-x-2 rounded-lg border border-gray-200 px-3 py-1"
+          >
+            <div class="max-w-[700px] !truncate">
+              <!-- <div class="flex gap-1"> -->
+              <span class="mr-1" v-for="(item, index) in seatArray" :key="index"
+                >{{ item.name
+                }}<span
+                  v-if="seatArray.length > 1 && index < seatArray.length - 1"
+                  >,</span
+                >
+              </span>
+              <!-- </div> -->
+            </div>
+            <ClearSeatIcon @click="handleRemoveSeat" />
+          </div>
+        </div>
+      </div>
+      <!-- tong tien + thanh toan -->
+      <div class="flex justify-between items-center pt-[12px]">
+        <div class="">
+          <span>Tạm tính</span>
+          <div class="text-[18px] font-bold">{{ convertVND(total) }}đ</div>
+        </div>
+        <button
+          @click="handleOpenModal"
+          :class="
+            this.seatArray.length > 0
+              ? 'cursor-pointer'
+              : 'cursor-not-allowed opacity-70'
+          "
+          class="py-[8px] px-[32px] bg-[#D82D8B] flex items-center font-bold text-white rounded-lg"
+        >
+          Mua vé
+        </button>
+        <Modal ref="modal">
+          <template v-slot:payment>
+            <Payment :handleCloseModal="handleCloseModal" />
+          </template>
+        </Modal>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
-import ClearSeatIcon from '../icons/ClearSeatIcon.vue'
-import PrevIcon from '../icons/PrevIcon.vue'
-import Modal from '../Modal/Modal.vue'
-import Payment from '../Payment/Payment.vue'
+import { convertTime, convertTimeSpan, convertVND } from "@/config/functions";
+import ClearSeatIcon from "../icons/ClearSeatIcon.vue";
+import PrevIcon from "../icons/PrevIcon.vue";
+import Modal from "../Modal/Modal.vue";
+import Payment from "../Payment/Payment.vue";
+import axios from "axios";
+import Button from "../Button/Button.vue";
 export default {
-  components: { PrevIcon, ClearSeatIcon, Payment, Modal },
+  components: { PrevIcon, ClearSeatIcon, Payment, Modal, Button },
   props: {
-    handleCloseModal: Function
+    handleCloseModal: Function,
+    data: Object,
+    seats: Array,
+    ticket: Object,
   },
-  data(){
+  data() {
     return {
-        seatArray: [],
-        newData: []
-
-    }
+      seatArray: [],
+      newData: [],
+      showDate: null,
+      room: null,
+      total: 0,
+      selectSeats: [],
+      currentUser: undefined,
+    };
   },
-    methods:{
-        handleListSeat(seat) {
-            if(this.seatArray.includes(seat)){
-                console.log("co");
-                var data =  this.seatArray.filter(item => item != seat);
-                this.seatArray = [...data]
-            }
-            else {
-                this.seatArray = [...this.seatArray, seat];
-            }
-        },
-        handleRemoveSeat(){
-            this.seatArray=[]
-        },
-        handleCLose(){
-            this.handleCloseModal();
-        },
-        handleOpenModal(){
-           this.$refs.modal.handleOpenModal();
-        },
-        handleCloseModal(){
-           this.$refs.modal.handleCloseModal();
-        },
-    }
-}
+  created() {
+    this.getShowDateById();
+    this.getRoomById();
+    this.GetCurrentUser();
+  },
+  methods: {
+    handleListSeat(seat) {
+      if (this.seatArray.includes(seat)) {
+        var data = this.seatArray.filter((item) => item != seat);
+        this.seatArray = [...data];
+      } else {
+        this.seatArray = [...this.seatArray, seat];
+      }
+      this.total = this.seatArray.length * this.ticket.price;
+    },
+
+    getShowDateById() {
+      axios
+        .get(`https://localhost:7253/api/ShowDates/${this.data?.showDateId}`)
+        .then((res) => {
+          this.showDate = res.data.date;
+          console.log(res);
+          console.log(this.data);
+        });
+    },
+    getRoomById() {
+      axios
+        .get(`https://localhost:7253/api/Rooms/${this.data?.roomId}`)
+        .then((res) => {
+          this.room = res.data;
+          console.log(res);
+        });
+    },
+    GetCurrentUser() {
+      axios
+        .get("https://localhost:7253/api/Account/profile", {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
+          },
+        })
+        .then((res) => {
+          this.currentUser = res.data;
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
+    createBooking() {
+      console.log(this.seatArray);
+      console.log(this.ticket);
+      var formData = new FormData();
+      formData.append("userId", this.currentUser.id);
+      formData.append("ticketId", this.ticket.id);
+      if (this.seatArray) {
+        this.seatArray?.forEach((item) => {
+          formData.append("seatIds[]", item.id);
+        });
+      }
+      console.log(formData);
+      axios
+        .post("https://localhost:7253/api/BookingUser", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        })
+        .then((res) => {
+          console.log(res);
+        })
+        .catch((err) => {
+          if (err.response.status == 400) {
+            this.message = "Vui lòng nhập đầy đủ thông tin";
+            this.toggleModalMessage = true;
+          }
+        });
+    },
+    handleRemoveSeat() {
+      this.seatArray = [];
+    },
+    handleCLose() {
+      this.handleCloseModal();
+    },
+    handleOpenModal() {
+      // this.$refs.modal.handleOpenModal();
+      this.createBooking();
+    },
+    handleCloseModal() {
+      this.$refs.modal.handleCloseModal();
+    },
+    convertTimeSpan,
+    convertTime,
+    convertVND,
+  },
+};
 </script>
 
-<style>
-
-</style>
+<style></style>
