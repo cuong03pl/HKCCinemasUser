@@ -16,7 +16,7 @@
             :src="`https://localhost:7253/${this.filmData?.image}`"
             alt=""
           />
-          <!-- <Button watchBtn @click="handleOpenModal" title="Đặt vé"> </Button> -->
+          <Button watchBtn to="/cinemas" title="Đặt vé"> </Button>
         </div>
         <FilmDetails :data="this.filmData" />
       </div>

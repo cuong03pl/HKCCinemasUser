@@ -116,7 +116,7 @@ export default {
             localStorage.setItem("token", res.data);
             this.message = "Đăng nhập thành công";
             this.GetCurrentUser();
-            this.$router.push({ name: "home" });
+            this.$router.go(-1);
           }
         })
         .catch((err) => {

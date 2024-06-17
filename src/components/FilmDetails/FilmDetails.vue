@@ -5,7 +5,20 @@
     </h2>
     <Button favouriteBtn :leftIcon="icon" title="Yêu thích"> </Button>
     <Genres v-if="this.data?.id" :filmId="this.data?.id" />
-    <Director />
+    <div class="text-[#b5b5b5] my-6 italic">{{ this.data?.synopsis }}</div>
+
+    <div class="flex mt-2">
+      <span class="w-[120px] block text-[#7a7a7a]">THỜI LƯỢNG: </span>
+      <span class="font-bold cursor-pointer text-[#dbdbdb]">
+        {{ this.data?.duration }} phút
+      </span>
+    </div>
+    <div class="flex mt-2">
+      <span class="w-[120px] block text-[#7a7a7a]">ĐẠO DIỄN: </span>
+      <span class="font-bold cursor-pointer text-[#dbdbdb]">
+        {{ this.data?.director }}
+      </span>
+    </div>
 
     <!-- ngay khoi chieu -->
     <div class="flex mt-2">

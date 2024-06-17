@@ -24,12 +24,13 @@
             :value="item"
             :class="{
               'bg-[#722ed1] w-[30px] h-[30px] text-white rounded-lg': true,
-              'opacity-60': seatArray.includes(`${item.name}`),
+              'opacity-60': seatArray.includes(item),
             }"
             v-for="(item, index) in seats"
             :key="index"
             :title="item.name"
           >
+            {{ console.log(item) }}
           </Button>
         </div>
       </div>
@@ -92,7 +93,7 @@
         </div>
       </div>
       <!-- tong tien + thanh toan -->
-      <div class="flex justify-between items-center pt-[12px]">
+      <div v-if="user" class="flex justify-between items-center pt-[12px]">
         <div class="">
           <span>Tạm tính</span>
           <div class="text-[18px] font-bold">{{ convertVND(total) }}đ</div>
@@ -113,6 +114,14 @@
             <Payment :handleCloseModal="handleCloseModal" />
           </template>
         </Modal>
+      </div>
+      <div v-if="!user" class="">
+        <div class="text-center font-bold">
+          Bạn chưa đăng nhập hãy đăng nhập để có thể bình luận !
+        </div>
+        <div class="flex justify-center mt-3">
+          <Button title="Đăng nhập" to="/login" loginBtn></Button>
+        </div>
       </div>
     </div>
   </div>
@@ -150,6 +159,11 @@ export default {
     this.getRoomById();
     this.GetCurrentUser();
   },
+  computed: {
+    user() {
+      return this.$store.state.user;
+    },
+  },
   methods: {
     handleListSeat(seat) {
       if (this.seatArray.includes(seat)) {
@@ -159,6 +173,7 @@ export default {
         this.seatArray = [...this.seatArray, seat];
       }
       this.total = this.seatArray.length * this.ticket.price;
+      console.log(this.seatArray);
     },
 
     getShowDateById() {

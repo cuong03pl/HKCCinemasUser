@@ -6,7 +6,7 @@
       :space-between="10"
       :slides-per-view="5"
       :free-mode="true"
-      class="mySwiper !max-w-[845px]"
+      class="mySwiper"
     >
       <SwiperSlide
         v-for="(item, index) in casts"

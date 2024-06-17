@@ -1,7 +1,9 @@
 <template>
   <div class="w-full mt-[24px]">
     <h3 class="text-[#fff] text-[24px] font-bold">Bình luận</h3>
-    <div class="flex items-center h-[80px] py-5">
+
+    <!-- Nếu đã đăng nhập mới hiển thị  -->
+    <div v-if="user" class="flex items-center h-[80px] py-5">
       <Images
         class="rounded-[50%] h-[48px] w-[48px]"
         :src="this.user?.avatar"
@@ -14,6 +16,15 @@
       />
       <div @click="createComment">
         <SubmitIcon class="w-[40px] h-[40px] text-[blue] cursor-pointer" />
+      </div>
+    </div>
+    <!--  Nếu chưa đăng nhập hiển thị giao diện yêu cầu đăng nhập -->
+    <div v-if="!user" class="">
+      <div class="text-center font-bold">
+        Bạn chưa đăng nhập hãy đăng nhập để có thể bình luận !
+      </div>
+      <div class="flex justify-center mt-3">
+        <Button title="Đăng nhập" to="/login" loginBtn></Button>
       </div>
     </div>
     <div class="">
@@ -34,8 +45,9 @@ import SubmitIcon from "../icons/SubmitIcon.vue";
 import CommentFilmItem from "./CommentFilmItem.vue";
 import axios from "axios";
 import Menu from "../Menu/Menu.vue";
+import Button from "../Button/Button.vue";
 export default {
-  components: { CommentFilmItem, SubmitIcon, Images, Menu },
+  components: { CommentFilmItem, SubmitIcon, Images, Menu, Button },
   props: {
     filmId: Number,
   },
