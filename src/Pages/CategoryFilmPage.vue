@@ -39,9 +39,10 @@ export default {
     getData() {
       axios
         .get(
-          `https://localhost:7253/GetAllFilmByCategory/${this.$route.params.id}`
+          `https://localhost:7253/api/Films/GetAllFilmByCategory/${this.$route.params.id}`
         )
         .then((res) => {
+          console.log(res);
           this.films = res.data;
         });
     },

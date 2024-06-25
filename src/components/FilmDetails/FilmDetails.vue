@@ -3,7 +3,33 @@
     <h2 class="font-semibold text-5xl mb-7 text-[#fff]">
       {{ this.data?.title }}
     </h2>
-    <Button favouriteBtn :leftIcon="icon" title="Yêu thích"> </Button>
+
+    <Button
+      v-if="!isSelected && user"
+      favouriteBtn
+      @click="handelAddFavourite(this.data.id)"
+      :leftIcon="icon"
+      title="Yêu thích"
+    >
+    </Button>
+
+    <Button
+      v-if="isSelected && user"
+      favouriteBtn
+      class="opacity-55 min-w-[160px]"
+      :leftIcon="icon"
+      @click="handelRemoveFavourite(this.data.id)"
+      title="Hủy yêu thích"
+    >
+    </Button>
+    <Button
+      v-if="!user"
+      favouriteBtn
+      class="cursor-not-allowed"
+      :leftIcon="icon"
+      title="Yêu thích"
+    >
+    </Button>
     <Genres v-if="this.data?.id" :filmId="this.data?.id" />
     <div class="text-[#b5b5b5] my-6 italic">{{ this.data?.synopsis }}</div>
 
@@ -38,6 +64,8 @@ import Director from "../Director/Director.vue";
 import Genres from "../Genres/Genres.vue";
 import FavouriteIcon from "../icons/FavouriteIcon.vue";
 import { convertTime } from "../../config/functions";
+import axios from "axios";
+import store from "@/store/store";
 export default {
   components: { Button, Genres, Director },
   data() {
@@ -46,13 +74,62 @@ export default {
         item: FavouriteIcon,
         class: "h-5 w-5",
       },
+      isSelected: false,
     };
   },
   props: {
     data: Object,
   },
+  computed: {
+    user() {
+      return store.state.user;
+    },
+  },
+  created() {
+    this.isFavourited();
+  },
+  watch: {
+    "$route.params.id": function (newValue, oldValue) {
+      this.isFavourited();
+    },
+    user: function (newValue, oldValue) {
+      this.isFavourited();
+    },
+  },
   methods: {
     convertTime,
+    handelAddFavourite(filmId) {
+      const formData = new FormData();
+      formData.append("userID", this.user.id);
+      formData.append("filmId", filmId);
+      axios
+        .post(`https://localhost:7253/api/Favourites`, formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        })
+        .then((res) => {
+          this.isFavourited();
+        });
+    },
+    handelRemoveFavourite(filmId) {
+      axios
+        .delete(
+          `https://localhost:7253/api/Favourites/deleteFavourite/${filmId}/${this.user.id}`
+        )
+        .then((res) => {
+          this.isFavourited();
+        })
+        .catch((err) => console.log(err));
+    },
+    isFavourited() {
+      axios
+        .get(
+          `https://localhost:7253/api/Favourites/isFavourited/${this.$route.params.id}/${this.user?.id}`
+        )
+        .then((res) => {
+          if (res.data) this.isSelected = true;
+          else this.isSelected = false;
+        });
+    },
   },
   mounted() {},
 };

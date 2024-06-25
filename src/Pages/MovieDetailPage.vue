@@ -4,7 +4,7 @@
       <div
         class="h-[400px] bg-no-repeat bg-center bg-cover"
         :style="{
-          backgroundImage: `url(https://localhost:7253/${this.filmData?.image})`,
+          backgroundImage: `url(https://localhost:7253/${this.filmData?.background})`,
         }"
       />
     </div>
@@ -25,11 +25,6 @@
       <SimilarFilm :filmId="this.filmData?.id" />
       <CommentFilm :filmId="this.filmData?.id" />
     </div>
-    <!-- <Modal ref="modal">
-      <template v-slot:seat>
-        <Seat :handleCloseModal="handleCloseModal" />
-      </template>
-    </Modal> -->
   </div>
 </template>
 

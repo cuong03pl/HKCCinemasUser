@@ -6,7 +6,6 @@ export default createStore({
   },
   mutations: {
     setUser(state, newUser) {
-      console.log(newUser);
       state.user = newUser;
     },
   },

@@ -54,7 +54,7 @@ export default {
         },
         {
           title: "Yêu thích",
-          to: null,
+          to: "/favourite",
           icon: {
             item: FavouriteIcon,
             class: "h-5 w-5",
