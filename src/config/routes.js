@@ -10,6 +10,7 @@ import UpcomingFilmPage from "@/Pages/UpcomingFilmPage.vue";
 import SearchPage from "@/Pages/SearchPage.vue";
 import CategoryFilmPage from "@/Pages/CategoryFilmPage.vue";
 import FavouritePage from "@/Pages/FavouritePage.vue";
+import PaymentPage from "@/Pages/PaymentPage.vue";
 
 export const routes = [
   {
@@ -25,6 +26,7 @@ export const routes = [
       { path: "/search/:q", component: SearchPage },
       { path: "/category/:id", component: CategoryFilmPage },
       { path: "/favourite", component: FavouritePage },
+      { path: "/pay", component: PaymentPage },
     ],
   },
   { path: "/login", component: LoginPage },

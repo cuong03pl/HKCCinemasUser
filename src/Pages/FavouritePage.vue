@@ -35,7 +35,7 @@ export default {
   },
   computed: {
     user() {
-      return this.$store.state.user;
+      return this.$store.state.user.user;
     },
   },
   watch: {

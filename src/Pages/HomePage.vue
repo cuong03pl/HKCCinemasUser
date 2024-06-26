@@ -29,7 +29,7 @@ export default {
   components: { Banner, FilmList },
   computed: {
     user() {
-      return this.$store.state.user;
+      return this.$store.state.user.user;
     },
   },
   mounted() {

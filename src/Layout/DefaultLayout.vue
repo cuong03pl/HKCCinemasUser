@@ -1,7 +1,7 @@
 <template>
   <div class="bg-bgPrimary h-full">
     <Header></Header>
-    <div class="flex justify-center">
+    <div class="flex justify-center min-h-[100vh]">
       <router-view></router-view>
     </div>
   </div>

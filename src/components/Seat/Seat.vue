@@ -30,7 +30,6 @@
             :key="index"
             :title="item.name"
           >
-            {{ console.log(item) }}
           </Button>
         </div>
       </div>
@@ -98,8 +97,10 @@
           <span>Tạm tính</span>
           <div class="text-[18px] font-bold">{{ convertVND(total) }}đ</div>
         </div>
-        <button
-          @click="handleOpenModal"
+        <Button
+          title="Mua vé"
+          to="/pay"
+          @click="handleBook"
           :class="
             this.seatArray.length > 0
               ? 'cursor-pointer'
@@ -107,13 +108,7 @@
           "
           class="py-[8px] px-[32px] bg-[#D82D8B] flex items-center font-bold text-white rounded-lg"
         >
-          Mua vé
-        </button>
-        <Modal ref="modal">
-          <template v-slot:payment>
-            <Payment :handleCloseModal="handleCloseModal" />
-          </template>
-        </Modal>
+        </Button>
       </div>
       <div v-if="!user" class="">
         <div class="text-center font-bold">
@@ -135,6 +130,7 @@ import Modal from "../Modal/Modal.vue";
 import Payment from "../Payment/Payment.vue";
 import axios from "axios";
 import Button from "../Button/Button.vue";
+import store from "@/store/store";
 export default {
   components: { PrevIcon, ClearSeatIcon, Payment, Modal, Button },
   props: {
@@ -161,7 +157,7 @@ export default {
   },
   computed: {
     user() {
-      return this.$store.state.user;
+      return this.$store.state.user.user;
     },
   },
   methods: {
@@ -208,8 +204,6 @@ export default {
         });
     },
     createBooking() {
-      console.log(this.seatArray);
-      console.log(this.ticket);
       var formData = new FormData();
       formData.append("userId", this.currentUser.id);
       formData.append("ticketId", this.ticket.id);
@@ -239,9 +233,10 @@ export default {
     handleCLose() {
       this.handleCloseModal();
     },
-    handleOpenModal() {
+    handleBook() {
       // this.$refs.modal.handleOpenModal();
-      this.createBooking();
+      // this.createBooking();
+      store.commit("setSeats", this.seatArray);
     },
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();

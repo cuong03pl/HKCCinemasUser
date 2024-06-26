@@ -52,7 +52,7 @@
                 ~ {{ convertTimeSpan(data?.endTime) }}
               </div>
               <div class="">
-                <Button watchBtn @click="handleOpenModal(data)" title="Đặt vé">
+                <Button watchBtn @click="handleBook(data)" title="Đặt vé">
                 </Button>
               </div>
             </div>
@@ -79,6 +79,7 @@ import Modal from "../Modal/Modal.vue";
 import Seat from "../Seat/Seat.vue";
 import axios from "axios";
 import Button from "../Button/Button.vue";
+import store from "@/store/store";
 
 export default {
   components: { Modal, Seat, Button },
@@ -100,7 +101,10 @@ export default {
     };
   },
   methods: {
-    handleOpenModal(data) {
+    handleBook(data) {
+      console.log(this.ticket);
+      store.commit("setTicket", this.ticket);
+      store.commit("setSchedule", data);
       this.$refs.modal.handleOpenModal();
     },
     handleCloseModal() {
@@ -117,9 +121,10 @@ export default {
         });
     },
     getSeatByRoomId() {
+      console.log(this.data);
       axios
         .get(
-          `https://localhost:7253/GetSeatByRoomId/${this?.data.roomId}/${this?.data.cinemasId}`
+          `https://localhost:7253/GetSeatByRoomId/${this?.data.room.id}/${this?.data.cinemas.id}`
         )
         .then((res) => {
           this.seats = res.data;

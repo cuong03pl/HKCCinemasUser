@@ -1,14 +1,9 @@
 import { createStore } from "vuex"; // Import createStore from Vuex
-
+import { userStore } from "./UserStore";
+import { bookingStore } from "./BookingStore";
 export default createStore({
-  state: {
-    user: null,
+  modules: {
+    user: userStore,
+    booking: bookingStore,
   },
-  mutations: {
-    setUser(state, newUser) {
-      state.user = newUser;
-    },
-  },
-  actions: {},
-  getters: {},
 });
