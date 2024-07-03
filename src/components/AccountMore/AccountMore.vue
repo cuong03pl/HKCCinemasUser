@@ -61,6 +61,14 @@ export default {
           },
         },
         {
+          title: "Vé đã đặt",
+          to: "/myticket",
+          icon: {
+            item: FavouriteIcon,
+            class: "h-5 w-5",
+          },
+        },
+        {
           title: "Đăng xuất",
           to: null,
           icon: {

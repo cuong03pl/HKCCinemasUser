@@ -11,6 +11,7 @@ import SearchPage from "@/Pages/SearchPage.vue";
 import CategoryFilmPage from "@/Pages/CategoryFilmPage.vue";
 import FavouritePage from "@/Pages/FavouritePage.vue";
 import PaymentPage from "@/Pages/PaymentPage.vue";
+import MyTicketPage from "@/Pages/MyTicketPage.vue";
 
 export const routes = [
   {
@@ -26,7 +27,8 @@ export const routes = [
       { path: "/search/:q", component: SearchPage },
       { path: "/category/:id", component: CategoryFilmPage },
       { path: "/favourite", component: FavouritePage },
-      { path: "/pay", component: PaymentPage },
+      { path: "/pay", component: PaymentPage, name: "pay" },
+      { path: "/myticket", component: MyTicketPage },
     ],
   },
   { path: "/login", component: LoginPage },

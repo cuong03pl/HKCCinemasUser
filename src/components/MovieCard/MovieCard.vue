@@ -90,7 +90,7 @@ export default {
     this.getCategoryFilm();
     this.getSeatByRoomId();
     this.getSchedule();
-    this.getTicketBySchuduleId();
+    this.getTicketByScheduleId();
   },
   data() {
     return {
@@ -121,7 +121,6 @@ export default {
         });
     },
     getSeatByRoomId() {
-      console.log(this.data);
       axios
         .get(
           `https://localhost:7253/GetSeatByRoomId/${this?.data.room.id}/${this?.data.cinemas.id}`
@@ -130,7 +129,7 @@ export default {
           this.seats = res.data;
         });
     },
-    getTicketBySchuduleId() {
+    getTicketByScheduleId() {
       axios
         .get(
           `https://localhost:7253/api/Tickets/GetTicketByScheduleId/${this?.data.id}`

@@ -1,76 +1,73 @@
 <template>
-  <div
-    class="max-w-[1152px] w-full h-[100vh] py-5 flex justify-center items-center"
-  >
-    <div class="rounded-xl px-4 py-8 bg-slate-400 min-w-[80%]">
+  <div class="max-w-[1152px] w-full py-5 flex justify-center items-center">
+    <div
+      class="rounded-xl px-4 py-8 min-w-[80%] border-solid border-[#ccc] border"
+    >
       <div class="flex gap-8">
         <div class="w-[60%]">
-          {{ console.log(schedule) }}
           <div class="font-bold text-[28px] mb-5">
-            {{ schedule.film.title }}
+            {{ this.schedule?.film?.title }}
           </div>
-          <div class="flex justify-between mb-3">
-            <div class="flex gap-3">
-              <span>Thời gian: </span>
-              <span class="font-bold"
-                >{{ convertTimeSpan(schedule.startTime) }} -
-                {{ convertTimeSpan(schedule.endTime) }}</span
-              >
-            </div>
-            <div class="flex items-end gap-3">
-              <span>Ngày chiếu: </span>
-              <span class="font-bold">{{
-                convertTime(schedule.showDate.date)
-              }}</span>
-            </div>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Thời gian: </span>
+            <span class="font-bold"
+              >{{ convertTimeSpan(this.schedule?.startTime) }} -
+              {{ convertTimeSpan(this.schedule?.endTime) }}</span
+            >
           </div>
-          <div class="flex flex-col mb-3">
-            <span>Rạp</span>
-            <span class="font-bold text-[16px]">{{
-              schedule.cinemas.name
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Ngày chiếu: </span>
+            <span class="font-bold">{{
+              convertTime(this.schedule?.showDate?.date)
             }}</span>
-            <span>{{ schedule.cinemas.address }}</span>
           </div>
-          <div class="flex justify-between mb-3">
-            <div class="flex gap-3">
-              <span>Phòng chiếu: </span>
-              <span class="font-bold text-[16px]">{{
-                schedule.room.roomName
-              }}</span>
-            </div>
-            <div class="flex items-end gap-3">
-              <span>Định dạng: </span>
-              <span class="font-bold text-[16px]">2D</span>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Rạp: </span>
+            <span class="font-bold">{{ this.schedule?.cinemas?.name }}</span>
+          </div>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Địa điểm: </span>
+            <span class="font-bold">{{ this.schedule?.cinemas?.address }}</span>
+          </div>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Phòng chiếu: </span>
+            <span class="font-bold text-[16px]">{{
+              this.schedule?.room?.roomName
+            }}</span>
+          </div>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Định dạng: </span>
+            <span class="font-bold text-[16px]">2D</span>
+          </div>
+          <div class="flex gap-3 mb-4">
+            <span class="w-[100px]">Ghế: </span>
+            <div class="flex">
+              <span
+                v-for="(item, index) in seats"
+                :key="index"
+                class="font-bold text-[16px]"
+                >{{ item.name + (index < seats.length - 1 ? ", " : "") }}
+              </span>
             </div>
           </div>
-          <div class="flex justify-between mb-3">
-            <div class="flex gap-3">
-              <span>Ghế: </span>
-              <div class="flex">
-                <span
-                  v-for="(item, index) in seats"
-                  :key="index"
-                  class="font-bold text-[16px]"
-                  >{{ item.name + (index < seats.length - 1 ? ", " : "") }}
-                </span>
-              </div>
-            </div>
-            <div class="flex gap-3 text-[16px]">
-              <div>Giá vé:</div>
-              <div class="font-bold">{{ convertVND(ticket.price) }} VND</div>
+          <div class="flex gap-3 mb-4 text-[16px]">
+            <div class="w-[100px]">Giá vé:</div>
+            <div class="font-bold">
+              {{ convertVND(this.ticket?.price) }} VND/vé
             </div>
           </div>
           <div class="flex justify-between">
             <div class=""></div>
             <div class="">
-              <div class="font-bold text-[16px]">
-                Tạm tính: {{ convertVND(ticket.price * seats.length) }} VND
+              <div class="font-bold text-[24px]">
+                Tạm tính:
+                {{ convertVND(this.ticket?.price * seats?.length) }} VND
               </div>
             </div>
           </div>
         </div>
         <div class="w-[40%]">
-          <!-- <div class="text-white text-center">Quét mã QR để thanh toán</div> -->
+          <div class="text-white text-center">Quét mã QR để thanh toán</div>
           <div class="flex justify-center items-center mt-3">
             <img :src="paymentConfig(ticket.price * seats.length)" alt="" />
           </div>
@@ -89,20 +86,35 @@ import store from "@/store/store";
 import CloseIcon from "../components/icons/CloseIcon.vue";
 import { paymentConfig } from "../config/PaymentConfig";
 import { convertTime, convertTimeSpan, convertVND } from "@/config/functions";
+import axios from "axios";
 export default {
   props: {
     handleCloseModal: Function,
   },
+
   computed: {
-    schedule() {
-      return store.getters.schedule;
+    scheduleId() {
+      return this.$route.query.scheduleId;
     },
-    seats() {
-      return store.getters.seats;
+    ticketId() {
+      return this.$route.query.ticketId;
     },
-    ticket() {
-      return store.getters.ticket;
+    seatIds() {
+      const seats = this.$route.query.seat;
+      return Array.isArray(seats) ? seats : [seats];
     },
+  },
+  mounted() {
+    this.getSchedule();
+    this.getTicket();
+    this.getSeats();
+  },
+  data() {
+    return {
+      schedule: null,
+      ticket: null,
+      seats: [],
+    };
   },
   components: { CloseIcon },
   methods: {
@@ -110,6 +122,35 @@ export default {
     convertTimeSpan,
     convertTime,
     convertVND,
+    getSchedule() {
+      axios
+        .get(`https://localhost:7253/api/Schedules/${this.scheduleId}`)
+        .then((res) => {
+          this.schedule = res.data;
+          console.log(res);
+        });
+    },
+    getTicket() {
+      axios
+        .get(`https://localhost:7253/api/Tickets/${this.ticketId}`)
+        .then((res) => {
+          this.ticket = res.data;
+          console.log(res);
+        });
+    },
+
+    getSeats() {
+      const formData = new FormData();
+      this.seatIds.forEach((item) => {
+        formData.append("seatIds[]", item);
+      });
+      axios
+        .post(`https://localhost:7253/GetSeatsByIds`, formData)
+        .then((res) => {
+          this.seats = res.data;
+          console.log(res);
+        });
+    },
   },
 };
 </script>

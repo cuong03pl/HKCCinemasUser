@@ -65,8 +65,9 @@
       <!-- thong tin suat chieu -->
       <div class="flex text-[#F97316] text-[13px]">
         {{ convertTimeSpan(data?.startTime) }} ~
-        {{ convertTimeSpan(data?.endTime) }} · {{ convertTime(showDate) }} ·
-        Phòng chiếu {{ room?.name }} · 2D Phụ đề
+        {{ convertTimeSpan(data?.endTime) }} ·
+        {{ convertTime(data.showDate.date) }} · Phòng chiếu
+        {{ data.room?.roomName }} · 2D Phụ đề
       </div>
       <!-- cho ngoi da chon-->
       <div class="border-solid border-y border-[#ccc] py-[6px] h-[50px]">
@@ -99,7 +100,6 @@
         </div>
         <Button
           title="Mua vé"
-          to="/pay"
           @click="handleBook"
           :class="
             this.seatArray.length > 0
@@ -112,7 +112,7 @@
       </div>
       <div v-if="!user" class="">
         <div class="text-center font-bold">
-          Bạn chưa đăng nhập hãy đăng nhập để có thể bình luận !
+          Bạn chưa đăng nhập hãy đăng nhập để có thể đặt vé !
         </div>
         <div class="flex justify-center mt-3">
           <Button title="Đăng nhập" to="/login" loginBtn></Button>
@@ -159,6 +159,13 @@ export default {
     user() {
       return this.$store.state.user.user;
     },
+    schedule() {
+      return store.getters.schedule;
+    },
+
+    ticket() {
+      return store.getters.ticket;
+    },
   },
   methods: {
     handleListSeat(seat) {
@@ -169,24 +176,21 @@ export default {
         this.seatArray = [...this.seatArray, seat];
       }
       this.total = this.seatArray.length * this.ticket.price;
-      console.log(this.seatArray);
     },
 
     getShowDateById() {
+      console.log(this.data);
       axios
-        .get(`https://localhost:7253/api/ShowDates/${this.data?.showDateId}`)
+        .get(`https://localhost:7253/api/ShowDates/${this?.data?.showDate.id}`)
         .then((res) => {
           this.showDate = res.data.date;
-          console.log(res);
-          console.log(this.data);
         });
     },
     getRoomById() {
       axios
-        .get(`https://localhost:7253/api/Rooms/${this.data?.roomId}`)
+        .get(`https://localhost:7253/api/Rooms/${this.data?.room.id}`)
         .then((res) => {
           this.room = res.data;
-          console.log(res);
         });
     },
     GetCurrentUser() {
@@ -212,7 +216,6 @@ export default {
           formData.append("seatIds[]", item.id);
         });
       }
-      console.log(formData);
       axios
         .post("https://localhost:7253/api/BookingUser", formData, {
           headers: { "Content-Type": "multipart/form-data" },
@@ -237,6 +240,15 @@ export default {
       // this.$refs.modal.handleOpenModal();
       // this.createBooking();
       store.commit("setSeats", this.seatArray);
+
+      this.$router.push({
+        name: "pay",
+        query: {
+          scheduleId: this.schedule.id,
+          ticketId: this.ticket.id,
+          seat: this.seatArray.map((res) => res.id),
+        },
+      });
     },
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
