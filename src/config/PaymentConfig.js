@@ -1,10 +1,29 @@
-const STK = "030073600061";
-const TYPE = "compact2";
-const ADDINFO = "Thanh toan ve phim HKCCinemas";
-const ACCOUNTNAME = "HOANG KIM CUONG";
+import store from "@/store/store";
+import axios from "axios";
 
+const STK = "9100002102003";
+const TYPE = "compact2";
+const ADDINFO = `Thanh toan ve phim HKCCinemas ${
+  Math.floor(Math.random() * (10000000 - 1 + 1)) + 1
+}`;
+//
+const ACCOUNTNAME = "HOANG KIM CUONG";
+const BANK = "MB";
+var AMOUNT = 0;
 export const paymentConfig = (amount) => {
-  console.log(amount);
-  return `https://img.vietqr.io/image/STB-${STK}-${TYPE}.png
+  AMOUNT = amount;
+  return `https://img.vietqr.io/image/${BANK}-${STK}-${TYPE}.png
               ?amount=${amount}&addInfo='${ADDINFO}'&accountName=${ACCOUNTNAME}`;
+};
+export const checkPayment = async () => {
+  try {
+    const response = await axios.get(
+      "https://script.google.com/macros/s/AKfycbwD1OGE8C50pUY6BzmGVw-r46ncJvRqGGgTJjQBm3nfTOZW2JNfXEHZSlOP0r79ILRbtQ/exec"
+    );
+    const data = response.data.data[response.data.data.length - 1];
+    return AMOUNT == data["Giá trị"] && ADDINFO.includes(data["Mô tả"]);
+  } catch (error) {
+    console.error("Fetch error details:", error);
+    return false;
+  }
 };

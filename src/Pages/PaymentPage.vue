@@ -69,7 +69,7 @@
         <div class="w-[40%]">
           <div class="text-white text-center">Quét mã QR để thanh toán</div>
           <div class="flex justify-center items-center mt-3">
-            <img :src="paymentConfig(ticket.price * seats.length)" alt="" />
+            <img :src="paymentConfig(ticket?.price * seats.length)" alt="" />
           </div>
         </div>
       </div>
@@ -78,15 +78,24 @@
         class="w-[20px] h-[20px] mr-3 absolute top-[10px] right-0"
       ></CloseIcon>
     </div>
+
+    <Modal ref="modal">
+      <template v-slot:notify>
+        <NotifyModal :message="message" :handleCloseModal="handleCloseModal" />
+      </template>
+    </Modal>
   </div>
 </template>
 
 <script>
 import store from "@/store/store";
 import CloseIcon from "../components/icons/CloseIcon.vue";
-import { paymentConfig } from "../config/PaymentConfig";
+import { checkPayment, paymentConfig } from "../config/PaymentConfig";
 import { convertTime, convertTimeSpan, convertVND } from "@/config/functions";
 import axios from "axios";
+import NotifyModal from "@/components/Modal/NotifyModal.vue";
+import Modal from "@/components/Modal/Modal.vue";
+import router from "@/router";
 export default {
   props: {
     handleCloseModal: Function,
@@ -108,15 +117,18 @@ export default {
     this.getSchedule();
     this.getTicket();
     this.getSeats();
+
+    this.checkPay();
   },
   data() {
     return {
       schedule: null,
       ticket: null,
       seats: [],
+      message: "",
     };
   },
-  components: { CloseIcon },
+  components: { CloseIcon, NotifyModal, Modal },
   methods: {
     paymentConfig,
     convertTimeSpan,
@@ -127,7 +139,6 @@ export default {
         .get(`https://localhost:7253/api/Schedules/${this.scheduleId}`)
         .then((res) => {
           this.schedule = res.data;
-          console.log(res);
         });
     },
     getTicket() {
@@ -135,7 +146,6 @@ export default {
         .get(`https://localhost:7253/api/Tickets/${this.ticketId}`)
         .then((res) => {
           this.ticket = res.data;
-          console.log(res);
         });
     },
 
@@ -148,8 +158,22 @@ export default {
         .post(`https://localhost:7253/GetSeatsByIds`, formData)
         .then((res) => {
           this.seats = res.data;
-          console.log(res);
         });
+    },
+
+    checkPay() {
+      setInterval(async () => {
+        const paymentSuccess = await checkPayment(); // Sử dụng this.checkPayment() thay vì checkPayment()
+        if (paymentSuccess) {
+          this.message = "Thanh toán thành công";
+          this.$refs.modal.handleOpenModal();
+          return;
+        }
+      }, 1000);
+    },
+
+    handleCloseModal() {
+      router.push("/myticket");
     },
   },
 };
