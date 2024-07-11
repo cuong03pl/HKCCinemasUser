@@ -20,11 +20,12 @@
       <div>
         <div class="mt-3 grid grid-cols-10 gap-2">
           <Button
-            @click="handleListSeat(item)"
+            @click="!status[item.id] && handleListSeat(item)"
             :value="item"
             :class="{
               'bg-[#722ed1] w-[30px] h-[30px] text-white rounded-lg': true,
               'opacity-60': seatArray.includes(item),
+              '!bg-[#404040] cursor-not-allowed': status[item.id],
             }"
             v-for="(item, index) in seats"
             :key="index"
@@ -148,12 +149,14 @@ export default {
       total: 0,
       selectSeats: [],
       currentUser: undefined,
+      status: {},
     };
   },
   created() {
     this.getShowDateById();
     this.getRoomById();
     this.GetCurrentUser();
+    this.isAvailable();
   },
   computed: {
     user() {
@@ -220,9 +223,7 @@ export default {
         .post("https://localhost:7253/api/BookingUser", formData, {
           headers: { "Content-Type": "multipart/form-data" },
         })
-        .then((res) => {
-          console.log(res);
-        })
+        .then((res) => {})
         .catch((err) => {
           if (err.response.status == 400) {
             this.message = "Vui lòng nhập đầy đủ thông tin";
@@ -252,6 +253,24 @@ export default {
     },
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
+    },
+    async isAvailable() {
+      try {
+        const seatRequests = this.seats.map((seat) =>
+          axios.get(
+            `https://localhost:7253/api/Seats/isAvailable/${seat.id}/${this.data?.id}`
+          )
+        );
+        const responses = await Promise.all(seatRequests);
+        const status = {};
+        responses.forEach((res, index) => {
+          status[this.seats[index].id] = res.data;
+        });
+        this.status = status;
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
     },
     convertTimeSpan,
     convertTime,

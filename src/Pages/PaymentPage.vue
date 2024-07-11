@@ -112,6 +112,9 @@ export default {
       const seats = this.$route.query.seat;
       return Array.isArray(seats) ? seats : [seats];
     },
+    user() {
+      return store.state.user;
+    },
   },
   mounted() {
     this.getSchedule();
@@ -126,6 +129,7 @@ export default {
       ticket: null,
       seats: [],
       message: "",
+      intervalId: null,
     };
   },
   components: { CloseIcon, NotifyModal, Modal },
@@ -160,16 +164,35 @@ export default {
           this.seats = res.data;
         });
     },
-
-    checkPay() {
-      setInterval(async () => {
-        const paymentSuccess = await checkPayment(); // Sử dụng this.checkPayment() thay vì checkPayment()
-        if (paymentSuccess) {
-          this.message = "Thanh toán thành công";
+    createBooking() {
+      const formData = new FormData();
+      formData.append("userId", this.user.user.id);
+      formData.append("ticketId", this.ticket.id);
+      this.seatIds.forEach((item) => {
+        formData.append("seatIds[]", item);
+      });
+      axios
+        .post("https://localhost:7253/api/BookingUser", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        })
+        .then((res) => {
+          clearInterval(this.intervalId);
+          this.message = "Đặt vé thành công";
           this.$refs.modal.handleOpenModal();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
+    checkPay() {
+      this.intervalId = setInterval(async () => {
+        const paymentSuccess = await checkPayment();
+        if (paymentSuccess) {
+          clearInterval(this.intervalId);
+          this.createBooking();
           return;
         }
-      }, 1000);
+      }, 3000);
     },
 
     handleCloseModal() {

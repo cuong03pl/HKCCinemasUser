@@ -1,46 +1,53 @@
 <template>
-  <div class="flex gap-7">
+  <div class="flex gap-7 mb-5" v-for="(item, index) in data" :key="index">
     <div class="">
       <img
-        src="https://localhost:7253//Images/44792012644685642-hTBNkyIL7l2LMyzgekkN6L5YO9B.jpg"
+        :src="`https://localhost:7253${item?.schedule?.film?.image}`"
         alt=""
-        class="w-[150px] h-full"
+        class="w-[150px] h-full rounded-2xl"
       />
     </div>
     <div class="">
-      <div class="text-[30px] font-bold">Những Mảnh Ghép Cảm Xúc 2</div>
+      <router-link
+        class="text-[30px] font-bold"
+        :to="`/movie/${item?.schedule?.film?.id}`"
+        >{{ item?.schedule?.film?.title }}</router-link
+      >
       <div class="flex gap-10">
         <div class="flex">
           <span class="opacity-80 w-[100px] block"> Thời gian: </span>
-          <span class="font-bold">06:00 - 08:05</span>
+          <span class="font-bold"
+            >{{ convertTimeSpan(item.schedule?.startTime) }} -
+            {{ convertTimeSpan(item.schedule?.endTime) }}</span
+          >
         </div>
         <div class="flex">
           <span class="opacity-80 w-[100px] block">Ngày chiếu: </span>
-          <span class="font-bold">24-06-2024</span>
+          <span class="font-bold">{{
+            convertTime(item?.schedule?.showDate?.date)
+          }}</span>
         </div>
       </div>
 
       <div class="">
         <div class="flex">
           <span class="opacity-80 w-[100px] block"> Rạp chiếu: </span>
-          <span class="font-bold">CGV Mipec Tower</span>
+          <span class="font-bold">{{ item?.schedule?.cinemas?.name }}</span>
         </div>
         <div class="flex">
           <span class="opacity-80 w-[100px] block">Địa chỉ: </span>
-          <span class="font-bold"
-            >Tầng 5, MIPEC Tower 229 Tây Sơn Quận Đống Đa, Hà Nội</span
-          >
+          <span class="font-bold">{{ item?.schedule?.cinemas?.address }}</span>
         </div>
       </div>
 
       <div class="">
         <div class="flex">
           <span class="opacity-80 w-[100px] block"> Phòng chiếu: </span>
-          <span class="font-bold">P1</span>
+          <span class="font-bold">{{ item?.schedule?.room?.roomName }}</span>
         </div>
         <div class="flex">
           <span class="opacity-80 w-[100px] block">Ghế: </span>
-          <span class="font-bold">B7, B8</span>
+          <span class="font-bold">{{ item?.seat?.name }}</span>
         </div>
       </div>
     </div>
@@ -52,7 +59,16 @@ Giá vé:
 80.000 VND
 Tạm tính: 160.000 VND -->
 <script>
-export default {};
+import { convertTimeSpan, convertTime } from "@/config/functions";
+export default {
+  props: {
+    data: Object,
+  },
+  methods: {
+    convertTimeSpan,
+    convertTime,
+  },
+};
 </script>
 
 <style></style>

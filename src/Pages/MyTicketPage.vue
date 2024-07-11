@@ -7,7 +7,11 @@
       </div>
     </div>
     <div class="mt-8">
-      <Ticket />
+      <Ticket
+        v-for="(item, index) in tickets"
+        :data="item.detail"
+        :key="index"
+      />
     </div>
   </div>
 </template>
@@ -17,6 +21,7 @@ import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Ticket from "@/components/Ticket/Ticket.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import axios from "axios";
+import store from "@/store/store";
 export default {
   components: { FilmItem, Pagination, Ticket },
   mounted() {
@@ -24,18 +29,20 @@ export default {
   },
   data() {
     return {
-      films: [],
+      tickets: [],
     };
+  },
+  computed: {
+    user() {
+      return store.state.user.user;
+    },
   },
   methods: {
     getData() {
       axios
-        .get(
-          `https://localhost:7253/api/Films/GetAllFilmByCategory/${this.$route.params.id}`
-        )
+        .get(`https://localhost:7253/api/BookingUser/${this.user?.id}`)
         .then((res) => {
-          console.log(res);
-          this.films = res.data;
+          this.tickets = res.data;
         });
     },
   },
