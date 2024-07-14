@@ -3,7 +3,7 @@
     <!-- header -->
     <div class="">
       <div class="">
-        <span class="block text-[24px] font-bold text-center"
+        <span class="block text-[24px] font-bold text-center text-textPrimary"
           >Rạp chiếu phim trên HKCCinemas</span
         >
       </div>
@@ -12,7 +12,6 @@
     <!-- content -->
     <div class="w-full border border-solid border-[#ccc] rounded-lg">
       <!-- Filter -->
-      <LocateFilter />
 
       <!-- cinemas list -->
       <div
@@ -34,7 +33,9 @@
               alt=""
             />
           </span>
-          <div class="font-thin text-[12px]">{{ item.name }}</div>
+          <div class="font-thin text-[12px] text-textPrimary">
+            {{ item.name }}
+          </div>
         </div>
       </div>
       <div class="h-[550px] overflow-scroll">

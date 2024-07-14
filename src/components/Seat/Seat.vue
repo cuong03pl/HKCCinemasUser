@@ -1,7 +1,7 @@
 <template>
-  <div class="rounded-xl w-[900px]">
+  <div class="rounded-xl overflow-hidden w-[900px]">
     <!-- header -->
-    <div class="bg-[pink] flex justify-between px-[16px] py-[12px]">
+    <div class="bg-[#212121] flex justify-between px-[16px] py-[12px]">
       <PrevIcon
         @click="handleCLose"
         class="left-3 h-6 shrink-0 cursor-pointer text-white transition-all hover:opacity-70"
@@ -76,7 +76,7 @@
           <div class="flex items-center">Chỗ ngồi</div>
           <div
             v-if="seatArray.length > 0"
-            class="flex items-center space-x-2 rounded-lg border border-gray-200 px-3 py-1"
+            class="flex items-center space-x-2 rounded-lg border border-gray-400 px-3 py-1"
           >
             <div class="max-w-[700px] !truncate">
               <!-- <div class="flex gap-1"> -->

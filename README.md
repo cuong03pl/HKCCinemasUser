@@ -1,1 +1,1 @@
-xây dựng trang xem các phim đang chiếu
+chưa chọn ghế sẽ không thể sang trang thanh toán

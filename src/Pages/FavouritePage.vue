@@ -3,7 +3,7 @@
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
-        <span class="text-[24px] font-bold"
+        <span class="text-[24px] font-bold text-textPrimary"
           >Danh sách phim bạn đã yêu thích
         </span>
       </div>

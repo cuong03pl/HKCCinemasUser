@@ -5,61 +5,65 @@
     >
       <div class="flex gap-8">
         <div class="w-[60%]">
-          <div class="font-bold text-[28px] mb-5">
+          <div class="font-bold text-[28px] mb-5 text-textPrimary">
             {{ this.schedule?.film?.title }}
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Thời gian: </span>
-            <span class="font-bold"
+            <span class="w-[100px] text-[#ccc]">Thời gian: </span>
+            <span class="font-bold text-textPrimary"
               >{{ convertTimeSpan(this.schedule?.startTime) }} -
               {{ convertTimeSpan(this.schedule?.endTime) }}</span
             >
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Ngày chiếu: </span>
-            <span class="font-bold">{{
+            <span class="w-[100px] text-[#ccc]">Ngày chiếu: </span>
+            <span class="font-bold text-textPrimary">{{
               convertTime(this.schedule?.showDate?.date)
             }}</span>
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Rạp: </span>
-            <span class="font-bold">{{ this.schedule?.cinemas?.name }}</span>
+            <span class="w-[100px] text-[#ccc]">Rạp: </span>
+            <span class="font-bold text-textPrimary">{{
+              this.schedule?.cinemas?.name
+            }}</span>
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Địa điểm: </span>
-            <span class="font-bold">{{ this.schedule?.cinemas?.address }}</span>
+            <span class="w-[100px] text-[#ccc]">Địa điểm: </span>
+            <span class="font-bold text-textPrimary">{{
+              this.schedule?.cinemas?.address
+            }}</span>
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Phòng chiếu: </span>
-            <span class="font-bold text-[16px]">{{
+            <span class="w-[100px] text-[#ccc]">Phòng chiếu: </span>
+            <span class="font-bold text-textPrimary text-[16px]">{{
               this.schedule?.room?.roomName
             }}</span>
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Định dạng: </span>
-            <span class="font-bold text-[16px]">2D</span>
+            <span class="w-[100px] text-[#ccc]">Định dạng: </span>
+            <span class="font-bold text-textPrimary text-[16px]">2D</span>
           </div>
           <div class="flex gap-3 mb-4">
-            <span class="w-[100px]">Ghế: </span>
+            <span class="w-[100px] text-[#ccc]">Ghế: </span>
             <div class="flex">
               <span
                 v-for="(item, index) in seats"
                 :key="index"
-                class="font-bold text-[16px]"
+                class="font-bold text-textPrimary text-[16px]"
                 >{{ item.name + (index < seats.length - 1 ? ", " : "") }}
               </span>
             </div>
           </div>
           <div class="flex gap-3 mb-4 text-[16px]">
-            <div class="w-[100px]">Giá vé:</div>
-            <div class="font-bold">
+            <div class="w-[100px] text-[#ccc]">Giá vé:</div>
+            <div class="font-bold text-textPrimary">
               {{ convertVND(this.ticket?.price) }} VND/vé
             </div>
           </div>
           <div class="flex justify-between">
             <div class=""></div>
             <div class="">
-              <div class="font-bold text-[24px]">
+              <div class="font-bold text-textPrimary text-[24px]">
                 Tạm tính:
                 {{ convertVND(this.ticket?.price * seats?.length) }} VND
               </div>

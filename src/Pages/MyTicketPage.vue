@@ -3,7 +3,9 @@
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
-        <span class="text-[24px] font-bold">Danh sách vé </span>
+        <span class="text-[24px] font-bold text-textPrimary"
+          >Danh sách vé đã đặt</span
+        >
       </div>
     </div>
     <div class="mt-8">

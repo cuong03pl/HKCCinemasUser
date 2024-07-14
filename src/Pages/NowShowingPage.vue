@@ -3,7 +3,9 @@
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
-        <span class="text-[24px] font-bold">Phim chiếu trên HKCCinemas</span>
+        <span class="text-[24px] font-bold text-textPrimary"
+          >Phim đang chiếu trên HKCCinemas</span
+        >
       </div>
       <div class="">
         <div class="relative p-1">

@@ -19,7 +19,7 @@
 
       <router-link :to="`/movie/${this.data.id}`">
         <span
-          class="flex text-left w-full mt-2 font-semibold text-lg max-h-[56px] line-clamp-2 text-[#262626] hover:text-[#5985FF]"
+          class="flex text-left w-full mt-2 font-semibold text-lg max-h-[56px] line-clamp-2 text-[#dbdbdb] hover:text-[#5985FF]"
         >
           {{ this.data.title }}
         </span>

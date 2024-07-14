@@ -4,9 +4,11 @@
     :class="{
       '!border-pink-500': selectedId == data.id,
     }"
-    class="w-16 cursor-pointer overflow-hidden rounded border bg-white py-0 text-center transition-all border-gray-300 hover:border-gray-400"
+    class="w-16 cursor-pointer overflow-hidden rounded border py-0 text-center transition-all border-gray-300 hover:border-gray-400"
   >
-    <div class="mx-auto justify-center py-1 text-lg font-semibold bg-gray-100">
+    <div
+      class="mx-auto justify-center py-1 text-lg font-semibold bg-[#ffffff58]"
+    >
       {{ convertTime(data?.date).split("-")[0] }}
     </div>
     <div

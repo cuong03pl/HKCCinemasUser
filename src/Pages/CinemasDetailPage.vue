@@ -23,8 +23,10 @@
             />
           </div>
           <div class="">
-            <div class="font-bold text-[30px]">{{ cinemas.name }}</div>
-            <div class="font-thin text-[15px]">
+            <div class="font-bold text-[30px] text-textPrimary">
+              {{ cinemas.name }}
+            </div>
+            <div class="font-thin text-[15px] text-textPrimary">
               {{ cinemas.address }}
             </div>
           </div>
@@ -35,37 +37,32 @@
     <!-- Lịch chiếu -->
     <div class="flex justify-center py-[56px]">
       <div class="max-w-[760px] w-full">
-        <div class="font-bold text-[30px]">
+        <div class="font-bold text-[30px] text-textPrimary text-center mb-2">
           Lịch chiếu phim {{ cinemas.name }}
         </div>
 
         <div
-          class="w-full border border-solid border-[#ccc] rounded-lg min-h-[540px]"
+          class="w-full border border-solid border-[#ccc] rounded-lg min-h-[540px] py-4"
         >
-          <div class="border-t border-solid border-[#ccc]">
-            <!-- search  -->
-
-            <div class="">
-              <div class="pb-[8px]">
-                <CinemasInfo />
-                <div class="px-[20px] flex items-center gap-2">
-                  <DateCard
-                    v-for="(item, index) in showDate"
-                    :data="item"
-                    :key="index"
-                    :selectedId="selectedId"
-                    @handleChangeDate="getFilmsByShowDateAndCinemas"
-                  />
-                </div>
-              </div>
-              <div class="">
-                <MovieCard
-                  class="border-t border-solid border-[#ccc]"
-                  v-for="(item, index) in scheduleList"
-                  :key="index"
+          <div class="">
+            <div class="pb-[8px]">
+              <div class="px-[20px] flex items-center gap-2">
+                <DateCard
+                  v-for="(item, index) in showDate"
                   :data="item"
+                  :key="index"
+                  :selectedId="selectedId"
+                  @handleChangeDate="getFilmsByShowDateAndCinemas"
                 />
               </div>
+            </div>
+            <div class="">
+              <MovieCard
+                class="border-t border-solid border-[#ccc]"
+                v-for="(item, index) in scheduleList"
+                :key="index"
+                :data="item"
+              />
             </div>
           </div>
         </div>

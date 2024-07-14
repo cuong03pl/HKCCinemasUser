@@ -9,21 +9,25 @@
     </div>
     <div class="">
       <router-link
-        class="text-[30px] font-bold"
+        class="text-[30px] font-bold text-textPrimary"
         :to="`/movie/${item?.schedule?.film?.id}`"
         >{{ item?.schedule?.film?.title }}</router-link
       >
       <div class="flex gap-10">
         <div class="flex">
-          <span class="opacity-80 w-[100px] block"> Thời gian: </span>
-          <span class="font-bold"
+          <span class="opacity-80 w-[100px] block text-[#ccc]">
+            Thời gian:
+          </span>
+          <span class="font-bold text-textPrimary"
             >{{ convertTimeSpan(item.schedule?.startTime) }} -
             {{ convertTimeSpan(item.schedule?.endTime) }}</span
           >
         </div>
         <div class="flex">
-          <span class="opacity-80 w-[100px] block">Ngày chiếu: </span>
-          <span class="font-bold">{{
+          <span class="opacity-80 w-[100px] block text-[#ccc]"
+            >Ngày chiếu:
+          </span>
+          <span class="font-bold text-textPrimary">{{
             convertTime(item?.schedule?.showDate?.date)
           }}</span>
         </div>
@@ -31,23 +35,33 @@
 
       <div class="">
         <div class="flex">
-          <span class="opacity-80 w-[100px] block"> Rạp chiếu: </span>
-          <span class="font-bold">{{ item?.schedule?.cinemas?.name }}</span>
+          <span class="opacity-80 w-[100px] block text-[#ccc]">
+            Rạp chiếu:
+          </span>
+          <span class="font-bold text-textPrimary">{{
+            item?.schedule?.cinemas?.name
+          }}</span>
         </div>
         <div class="flex">
-          <span class="opacity-80 w-[100px] block">Địa chỉ: </span>
-          <span class="font-bold">{{ item?.schedule?.cinemas?.address }}</span>
+          <span class="opacity-80 w-[100px] block text-[#ccc]">Địa chỉ: </span>
+          <span class="font-bold text-textPrimary">{{
+            item?.schedule?.cinemas?.address
+          }}</span>
         </div>
       </div>
 
       <div class="">
         <div class="flex">
-          <span class="opacity-80 w-[100px] block"> Phòng chiếu: </span>
-          <span class="font-bold">{{ item?.schedule?.room?.roomName }}</span>
+          <span class="opacity-80 w-[100px] block text-[#ccc]">
+            Phòng chiếu:
+          </span>
+          <span class="font-bold text-textPrimary">{{
+            item?.schedule?.room?.roomName
+          }}</span>
         </div>
         <div class="flex">
-          <span class="opacity-80 w-[100px] block">Ghế: </span>
-          <span class="font-bold">{{ item?.seat?.name }}</span>
+          <span class="opacity-80 w-[100px] block text-[#ccc]">Ghế: </span>
+          <span class="font-bold text-textPrimary">{{ item?.seat?.name }}</span>
         </div>
       </div>
     </div>

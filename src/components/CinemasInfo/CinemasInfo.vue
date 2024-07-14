@@ -16,7 +16,7 @@
         <div class="min-w-0 flex-1 pl-4">
           <div class="mb-0 text-md font-semibold leading-tight text-gray-800">
             <router-link
-              class="text-gray-800 hover:text-pink-500"
+              class="text-textPrimary hover:text-[#5985FF]"
               :to="`/cinemas/detail/${data?.id}`"
               >{{ data?.name }}</router-link
             >

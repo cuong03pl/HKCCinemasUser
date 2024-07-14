@@ -21,9 +21,9 @@
               13+
             </div>
           </div>
-          <div class="font-semibold text-gray-800">
+          <div class="font-semibold text-textPrimary">
             <a
-              class=""
+              class="text"
               href="/cinema/kingdom-of-the-planet-of-the-apes-23705"
               >{{ data?.film?.title }}</a
             >
@@ -41,7 +41,9 @@
         </div>
         <div class=" ">
           <div class="mb-4 mt-4">
-            <div class="mb-2 text-sm font-semibold">2D Phụ đề</div>
+            <div class="mb-2 text-sm font-semibold text-gray-400">
+              2D Phụ đề
+            </div>
             <div class="flex justify-between">
               <div
                 class="flex items-center whitespace-nowrap rounded-md border border-sky-400 bg-sky-100/5 px-2 py-1 text-center text-sky-600"
