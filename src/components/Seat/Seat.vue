@@ -184,21 +184,25 @@ export default {
     getShowDateById() {
       console.log(this.data);
       axios
-        .get(`https://localhost:7253/api/ShowDates/${this?.data?.showDate.id}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/ShowDates/${this?.data?.showDate.id}`
+        )
         .then((res) => {
           this.showDate = res.data.date;
         });
     },
     getRoomById() {
       axios
-        .get(`https://localhost:7253/api/Rooms/${this.data?.room.id}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Rooms/${this.data?.room.id}`
+        )
         .then((res) => {
           this.room = res.data;
         });
     },
     GetCurrentUser() {
       axios
-        .get("https://localhost:7253/api/Account/profile", {
+        .get("https://hkccinemas.azurewebsites.net/api/Account/profile", {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
           },
@@ -220,9 +224,13 @@ export default {
         });
       }
       axios
-        .post("https://localhost:7253/api/BookingUser", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
+        .post(
+          "https://hkccinemas.azurewebsites.net/api/BookingUser",
+          formData,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+          }
+        )
         .then((res) => {})
         .catch((err) => {
           if (err.response.status == 400) {
@@ -258,7 +266,7 @@ export default {
       try {
         const seatRequests = this.seats.map((seat) =>
           axios.get(
-            `https://localhost:7253/api/Seats/isAvailable/${seat.id}/${this.data?.id}`
+            `https://hkccinemas.azurewebsites.net/api/Seats/isAvailable/${seat.id}/${this.data?.id}`
           )
         );
         const responses = await Promise.all(seatRequests);

@@ -144,14 +144,18 @@ export default {
     convertVND,
     getSchedule() {
       axios
-        .get(`https://localhost:7253/api/Schedules/${this.scheduleId}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Schedules/${this.scheduleId}`
+        )
         .then((res) => {
           this.schedule = res.data;
         });
     },
     getTicket() {
       axios
-        .get(`https://localhost:7253/api/Tickets/${this.ticketId}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Tickets/${this.ticketId}`
+        )
         .then((res) => {
           this.ticket = res.data;
         });
@@ -176,9 +180,13 @@ export default {
         formData.append("seatIds[]", item);
       });
       axios
-        .post("https://localhost:7253/api/BookingUser", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
+        .post(
+          "https://hkccinemas.azurewebsites.net/api/BookingUser",
+          formData,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+          }
+        )
         .then((res) => {
           clearInterval(this.intervalId);
           this.message = "Đặt vé thành công";

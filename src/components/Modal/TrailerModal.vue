@@ -45,7 +45,7 @@ export default {
     async getTrailer() {
       try {
         const response = await axios.get(
-          `https://localhost:7253/api/Trailers/${this.filmId}`
+          `https://hkccinemas.azurewebsites.net/api/Trailers/${this.filmId}`
         );
         this.trailer = response.data[0];
         console.log(response);

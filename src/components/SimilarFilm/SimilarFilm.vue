@@ -60,7 +60,7 @@ export default defineComponent({
     getData() {
       axios
         .get(
-          `https://localhost:7253/api/Films/getSimilarFilm/${this.$route.params.id}`
+          `https://hkccinemas.azurewebsites.net/api/Films/getSimilarFilm/${this.$route.params.id}`
         )
         .then((res) => {
           this.similarFilms = res.data;

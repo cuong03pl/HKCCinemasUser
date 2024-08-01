@@ -116,7 +116,7 @@ export default {
     getCategoryFilm() {
       axios
         .get(
-          `https://localhost:7253/api/Categories/getAllCategoriesByFilmId/${this.data?.film?.id}`
+          `https://hkccinemas.azurewebsites.net/api/Categories/getAllCategoriesByFilmId/${this.data?.film?.id}`
         )
         .then((res) => {
           this.categoryFilms = res.data;
@@ -134,7 +134,7 @@ export default {
     getTicketByScheduleId() {
       axios
         .get(
-          `https://localhost:7253/api/Tickets/GetTicketByScheduleId/${this?.data.id}`
+          `https://hkccinemas.azurewebsites.net/api/Tickets/GetTicketByScheduleId/${this?.data.id}`
         )
         .then((res) => {
           this.ticket = res.data;
@@ -143,7 +143,7 @@ export default {
     async getSchedule() {
       try {
         const response = await axios.get(
-          `https://localhost:7253/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data.showDateId}/${this?.data.cinemasId}/${this?.data.filmId}`
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data.showDateId}/${this?.data.cinemasId}/${this?.data.filmId}`
         );
         this.scheduleId = response.id;
       } catch (error) {

@@ -103,7 +103,7 @@ export default {
       formData.append("userID", this.user.id);
       formData.append("filmId", filmId);
       axios
-        .post(`https://localhost:7253/api/Favourites`, formData, {
+        .post(`https://hkccinemas.azurewebsites.net/api/Favourites`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         })
         .then((res) => {
@@ -113,7 +113,7 @@ export default {
     handelRemoveFavourite(filmId) {
       axios
         .delete(
-          `https://localhost:7253/api/Favourites/deleteFavourite/${filmId}/${this.user.id}`
+          `https://hkccinemas.azurewebsites.net/api/Favourites/deleteFavourite/${filmId}/${this.user.id}`
         )
         .then((res) => {
           this.isFavourited();
@@ -123,7 +123,7 @@ export default {
     isFavourited() {
       axios
         .get(
-          `https://localhost:7253/api/Favourites/isFavourited/${this.$route.params.id}/${this.user?.id}`
+          `https://hkccinemas.azurewebsites.net/api/Favourites/isFavourited/${this.$route.params.id}/${this.user?.id}`
         )
         .then((res) => {
           if (res.data) this.isSelected = true;

@@ -76,7 +76,9 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/Films/${this.$route.params.id}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Films/${this.$route.params.id}`
+        )
         .then((res) => {
           this.filmData = res.data;
         })

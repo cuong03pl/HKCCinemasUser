@@ -39,7 +39,7 @@ export default {
     getData() {
       axios
         .get(
-          `https://localhost:7253/api/Films/GetAllFilmByCategory/${this.$route.params.id}`
+          `https://hkccinemas.azurewebsites.net/api/Films/GetAllFilmByCategory/${this.$route.params.id}`
         )
         .then((res) => {
           console.log(res);

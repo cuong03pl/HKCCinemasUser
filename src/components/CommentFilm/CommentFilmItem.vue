@@ -93,7 +93,7 @@ export default {
     async getUser() {
       try {
         const response = await axios.get(
-          `https://localhost:7253/api/Users/getUserById/${this.data?.userID}`
+          `https://hkccinemas.azurewebsites.net/api/Users/getUserById/${this.data?.userID}`
         );
         this.user = response?.data;
       } catch (error) {
@@ -104,7 +104,7 @@ export default {
     async checkCommentCurrentUser() {
       try {
         const response = await axios.get(
-          `https://localhost:7253/api/Comments/checkCommentCurrentUser`,
+          `https://hkccinemas.azurewebsites.net/api/Comments/checkCommentCurrentUser`,
           {
             params: {
               userId: this.currentUserID,
@@ -122,7 +122,7 @@ export default {
       console.log(this.data.id);
       try {
         const response = await axios.delete(
-          `https://localhost:7253/api/Comments/deleteComment/${this.data?.id}`
+          `https://hkccinemas.azurewebsites.net/api/Comments/deleteComment/${this.data?.id}`
         );
         this.$emit("getData");
         console.log(response);

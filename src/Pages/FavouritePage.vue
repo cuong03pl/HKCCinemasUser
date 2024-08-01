@@ -47,7 +47,7 @@ export default {
     getData() {
       axios
         .get(
-          `https://localhost:7253/api/Favourites/getFavouritesByUserId/${this.user?.id}`
+          `https://hkccinemas.azurewebsites.net/api/Favourites/getFavouritesByUserId/${this.user?.id}`
         )
         .then((res) => {
           this.films = res.data;

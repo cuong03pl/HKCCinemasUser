@@ -7,7 +7,7 @@
           >Phim sắp ra mắt trên HKCCinemas</span
         >
       </div>
-      <div class="">
+      <!-- <div class="">
         <div class="relative p-1">
           <input
             type="text"
@@ -21,7 +21,7 @@
             <SearchIcon class="h-4 w-4" />
           </span>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- content -->
@@ -33,7 +33,7 @@
     <!-- pagination -->
 
     <div class="mt-5 flex justify-center">
-      <Pagination />
+      <!-- <Pagination /> -->
     </div>
   </div>
 </template>
@@ -65,7 +65,7 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/Films/getUpcomingFilms`)
+        .get(`https://hkccinemas.azurewebsites.net/api/Films/getUpcomingFilms`)
         .then((res) => {
           this.films = res.data;
         });

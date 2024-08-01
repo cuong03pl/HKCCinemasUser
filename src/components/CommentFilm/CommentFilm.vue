@@ -20,7 +20,7 @@
     </div>
     <!--  Nếu chưa đăng nhập hiển thị giao diện yêu cầu đăng nhập -->
     <div v-if="!user" class="">
-      <div class="text-center font-bold">
+      <div class="text-center font-bold text-textPrimary">
         Bạn chưa đăng nhập hãy đăng nhập để có thể bình luận !
       </div>
       <div class="flex justify-center mt-3">
@@ -73,7 +73,9 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/getcommentbyfilmid/${this.filmId}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/getcommentbyfilmid/${this.filmId}`
+        )
         .then((res) => (this.comments = res.data));
     },
 
@@ -83,7 +85,7 @@ export default {
       formData.append("userID", this.user.id);
       formData.append("filmId", this.filmId);
       axios
-        .post(`https://localhost:7253/api/Comments`, formData, {
+        .post(`https://hkccinemas.azurewebsites.net/api/Comments`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         })
         .then((res) => {

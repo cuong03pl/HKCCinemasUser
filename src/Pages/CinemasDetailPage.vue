@@ -94,13 +94,15 @@ export default {
   methods: {
     getCinemasById() {
       axios
-        .get(`https://localhost:7253/api/Cinemas/${this?.cinemasId}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Cinemas/${this?.cinemasId}`
+        )
         .then((res) => (this.cinemas = res.data));
     },
     getShowDateByCinemasId() {
       axios
         .get(
-          `https://localhost:7253/api/ShowDates/GetAllShowDateByCinemasId/${this?.cinemasId}`
+          `https://hkccinemas.azurewebsites.net/api/ShowDates/GetAllShowDateByCinemasId/${this?.cinemasId}`
         )
         .then((res) => {
           this.showDate = res.data;
@@ -112,7 +114,7 @@ export default {
       this.selectedId = showDateId;
       axios
         .get(
-          `https://localhost:7253/api/Schedules/GetAllScheduleByShowDateAndCinemas/${showDateId}/${this?.cinemasId}`
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetAllScheduleByShowDateAndCinemas/${showDateId}/${this?.cinemasId}`
         )
         .then((res) => {
           this.scheduleList = res.data;

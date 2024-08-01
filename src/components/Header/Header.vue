@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-bgPrimary sticky top-0 px-5 py-4 flex justify-between z-[1000000]"
+    class="bg-bgPrimary sticky top-0 px-5 py-4 flex justify-between items-center z-[1000000]"
   >
     <router-link to="/" class="flex items-center justify-center">
       <Logo class="h-[45px] w-[165px] fill-[#e50914]"></Logo>

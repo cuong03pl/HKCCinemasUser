@@ -173,9 +173,13 @@ export default {
       formData.append("password", this.password);
       formData.append("confirmpassword", this.confirmPassword);
       axios
-        .post("https://localhost:7253/api/Account/register", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
+        .post(
+          "https://hkccinemas.azurewebsites.net/api/Account/register",
+          formData,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+          }
+        )
         .then((res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};

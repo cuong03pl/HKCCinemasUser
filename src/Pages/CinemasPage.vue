@@ -102,17 +102,19 @@ export default {
   },
   methods: {
     getCinemasCategories() {
-      axios.get("https://localhost:7253/api/CinemasCategories").then((res) => {
-        this.cinemasCategories = res.data;
-        this.getCinemasList(res.data[0].id);
-        console.log(res);
-      });
+      axios
+        .get("https://hkccinemas.azurewebsites.net/api/CinemasCategories")
+        .then((res) => {
+          this.cinemasCategories = res.data;
+          this.getCinemasList(res.data[0].id);
+          console.log(res);
+        });
     },
     getCinemasList(categoryId) {
       this.categorySelect = categoryId;
       axios
         .get(
-          `https://localhost:7253/api/Cinemas/GetCinemasByCategoryId/${categoryId}`
+          `https://hkccinemas.azurewebsites.net/api/Cinemas/GetCinemasByCategoryId/${categoryId}`
         )
         .then((res) => {
           this.cinemasList = res.data;

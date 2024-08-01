@@ -40,7 +40,9 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/Films/search/${this.$route.params.q}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Films/search/${this.$route.params.q}`
+        )
         .then((res) => {
           console.log(res);
           this.films = res.data;

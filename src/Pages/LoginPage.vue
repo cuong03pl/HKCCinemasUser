@@ -106,9 +106,13 @@ export default {
       formData.append("username", this.username);
       formData.append("password", this.password);
       axios
-        .post("https://localhost:7253/api/Account/login", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
+        .post(
+          "https://hkccinemas.azurewebsites.net/api/Account/login",
+          formData,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+          }
+        )
         .then((res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};
@@ -129,7 +133,7 @@ export default {
 
     GetCurrentUser() {
       axios
-        .get("https://localhost:7253/api/Account/profile", {
+        .get("https://hkccinemas.azurewebsites.net/api/Account/profile", {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
           },

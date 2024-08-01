@@ -7,21 +7,6 @@
           >Phim đang chiếu trên HKCCinemas</span
         >
       </div>
-      <div class="">
-        <div class="relative p-1">
-          <input
-            type="text"
-            placeholder="Tìm theo tên phim ..."
-            class="block w-full items-center justify-center rounded border border-gray-300 bg-white px-2 py-1.5 text-sm outline-none"
-            value=""
-          /><span
-            class="absolute right-3 top-3 border-none opacity-50 outline-none"
-            aria-label="Search"
-          >
-            <SearchIcon class="h-4 w-4" />
-          </span>
-        </div>
-      </div>
     </div>
 
     <!-- content -->
@@ -33,7 +18,7 @@
     <!-- pagination -->
 
     <div class="mt-5 flex justify-center">
-      <Pagination />
+      <!-- <Pagination /> -->
     </div>
   </div>
 </template>
@@ -65,7 +50,9 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/Films/getNowShowingFilms`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Films/getNowShowingFilms`
+        )
         .then((res) => {
           this.films = res.data;
         });

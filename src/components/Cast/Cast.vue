@@ -63,7 +63,7 @@ export default defineComponent({
     getData() {
       axios
         .get(
-          `https://localhost:7253/api/Actors/getActorByFimlId/${this?.filmId}`
+          `https://hkccinemas.azurewebsites.net/api/Actors/getActorByFimlId/${this?.filmId}`
         )
         .then((res) => {
           this.casts = res.data;

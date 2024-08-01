@@ -44,9 +44,11 @@ export default defineComponent({
   },
   methods: {
     loadData() {
-      axios.get("https://localhost:7253/api/Films/getTop5").then((res) => {
-        this.bannerItems = res.data;
-      });
+      axios
+        .get("https://hkccinemas.azurewebsites.net/api/Films/getTop5")
+        .then((res) => {
+          this.bannerItems = res.data;
+        });
     },
   },
 });

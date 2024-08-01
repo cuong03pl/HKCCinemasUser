@@ -39,7 +39,7 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/Trailers/${this.filmId}`)
+        .get(`https://hkccinemas.azurewebsites.net/api/Trailers/${this.filmId}`)
         .then((res) => {
           this.trailers = res.data;
         })

@@ -30,7 +30,7 @@ export default {
     getData() {
       axios
         .get(
-          `https://localhost:7253/api/Categories/getAllCategoriesByFilmId/${this?.filmId}`
+          `https://hkccinemas.azurewebsites.net/api/Categories/getAllCategoriesByFilmId/${this?.filmId}`
         )
         .then((res) => {
           this.genresList = res.data;

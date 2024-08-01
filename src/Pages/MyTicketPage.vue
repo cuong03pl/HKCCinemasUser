@@ -42,7 +42,9 @@ export default {
   methods: {
     getData() {
       axios
-        .get(`https://localhost:7253/api/BookingUser/${this.user?.id}`)
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/BookingUser/${this.user?.id}`
+        )
         .then((res) => {
           this.tickets = res.data;
         });
