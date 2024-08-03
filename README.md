@@ -1,1 +1,1 @@
-chưa chọn ghế sẽ không thể sang trang thanh toán
+fix lỗi chỗ ngồi + giá vé

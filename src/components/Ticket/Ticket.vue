@@ -2,7 +2,7 @@
   <div class="flex gap-7 mb-5" v-for="(item, index) in data" :key="index">
     <div class="">
       <img
-        :src="`https://localhost:7253${item?.schedule?.film?.image}`"
+        :src="`https://hkccinemas.azurewebsites.net${item?.schedule?.film?.image}`"
         alt=""
         class="w-[150px] h-full rounded-2xl"
       />

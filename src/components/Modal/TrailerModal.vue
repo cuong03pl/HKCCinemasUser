@@ -38,7 +38,6 @@ export default {
     };
   },
   mounted() {
-    console.log(this.filmId);
     this.getTrailer();
   },
   methods: {
@@ -48,7 +47,6 @@ export default {
           `https://hkccinemas.azurewebsites.net/api/Trailers/${this.filmId}`
         );
         this.trailer = response.data[0];
-        console.log(response);
       } catch (error) {
         this.error = "Failed to fetch data";
         console.error(error);

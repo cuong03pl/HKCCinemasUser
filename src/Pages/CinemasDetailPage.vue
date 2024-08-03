@@ -7,7 +7,7 @@
       <div
         class="h-full absolute top-0 left-0 right-0 z-0 w-full overflow-hidden bg-cover bg-center bg-no-repeat"
         :style="{
-          backgroundImage: `url(https://localhost:7253/${cinemas.background})`,
+          backgroundImage: `url(https://hkccinemas.azurewebsites.net/${cinemas.background})`,
         }"
       ></div>
       <div class="overlay"></div>
@@ -18,7 +18,7 @@
           >
             <img
               class=""
-              :src="`https://localhost:7253/${cinemas.image}`"
+              :src="`https://hkccinemas.azurewebsites.net/${cinemas.image}`"
               alt=""
             />
           </div>
@@ -106,7 +106,6 @@ export default {
         )
         .then((res) => {
           this.showDate = res.data;
-          console.log(res.data[0].id);
           this.getFilmsByShowDateAndCinemas(res.data[0].id);
         });
     },

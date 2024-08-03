@@ -4,7 +4,7 @@
       <div class="col-span-1">
         <div class="w-full">
           <img
-            :src="`https://localhost:7253/${data?.film?.image}`"
+            :src="`https://hkccinemas.azurewebsites.net/${data?.film?.image}`"
             class="h-full w-full object-cover object-center max-w-[120px]"
           />
         </div>
@@ -104,10 +104,10 @@ export default {
   },
   methods: {
     handleBook(data) {
-      console.log(this.ticket);
       store.commit("setTicket", this.ticket);
       store.commit("setSchedule", data);
       this.$refs.modal.handleOpenModal();
+      this.getTicketByScheduleId();
     },
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
@@ -125,7 +125,7 @@ export default {
     getSeatByRoomId() {
       axios
         .get(
-          `https://localhost:7253/GetSeatByRoomId/${this?.data.room.id}/${this?.data.cinemas.id}`
+          `https://hkccinemas.azurewebsites.net/GetSeatByRoomId/${this?.data.room.id}`
         )
         .then((res) => {
           this.seats = res.data;
@@ -143,7 +143,7 @@ export default {
     async getSchedule() {
       try {
         const response = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data.showDateId}/${this?.data.cinemasId}/${this?.data.filmId}`
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data?.showDate?.id}/${this?.data?.cinemas?.id}/${this?.data?.film?.id}`
         );
         this.scheduleId = response.id;
       } catch (error) {

@@ -5,7 +5,7 @@
         <router-link :to="`/movie/${this.data.id}`">
           <Images
             class="object-cover rounded-xl min-h-[260px] overflow-hidden hover:scale-95 hover:brightness-110 transition duration-300"
-            :src="`https://localhost:7253/${this.data.image}`"
+            :src="`https://hkccinemas.azurewebsites.net/${this.data.image}`"
             alt=""
           />
         </router-link>

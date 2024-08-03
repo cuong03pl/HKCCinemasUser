@@ -119,13 +119,11 @@ export default {
       }
     },
     async handleDeleteComment() {
-      console.log(this.data.id);
       try {
         const response = await axios.delete(
           `https://hkccinemas.azurewebsites.net/api/Comments/deleteComment/${this.data?.id}`
         );
         this.$emit("getData");
-        console.log(response);
       } catch (error) {
         this.error = "Failed to fetch data";
         console.error(error);

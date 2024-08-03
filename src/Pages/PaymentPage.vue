@@ -167,7 +167,7 @@ export default {
         formData.append("seatIds[]", item);
       });
       axios
-        .post(`https://localhost:7253/GetSeatsByIds`, formData)
+        .post(`https://hkccinemas.azurewebsites.net/GetSeatsByIds`, formData)
         .then((res) => {
           this.seats = res.data;
         });

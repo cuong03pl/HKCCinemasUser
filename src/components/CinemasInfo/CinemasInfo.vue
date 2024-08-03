@@ -8,7 +8,7 @@
           >
             <Images
               class="object-cover"
-              :src="`https://localhost:7253/${data?.image}`"
+              :src="`https://hkccinemas.azurewebsites.net/${data?.image}`"
               alt=""
             />
           </div>

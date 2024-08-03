@@ -3,7 +3,7 @@
     <router-link class="w-full flex flex-col items-center h-[400px]" to="/abcd">
       <img
         class="h-full w-full object-cover"
-        :src="`https://localhost:7253/${data.image}`"
+        :src="`https://hkccinemas.azurewebsites.net/${data.image}`"
         alt=""
       />
       <div

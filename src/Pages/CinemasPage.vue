@@ -29,7 +29,7 @@
           >
             <Images
               class="max-w-[48px]"
-              :src="`https://localhost:7253/${item.image}`"
+              :src="`https://hkccinemas.azurewebsites.net/${item.image}`"
               alt=""
             />
           </span>
@@ -40,7 +40,7 @@
       </div>
       <div class="h-[550px] overflow-scroll">
         <!-- search -->
-        <div class="relative z-20 px-3 py-2">
+        <!-- <div class="relative z-20 px-3 py-2">
           <input
             type="text"
             placeholder="Tìm theo tên rạp ..."
@@ -52,7 +52,7 @@
           >
             <SearchIcon class="w-4 h-4" />
           </span>
-        </div>
+        </div> -->
 
         <!-- cinemas item -->
         <div class="">

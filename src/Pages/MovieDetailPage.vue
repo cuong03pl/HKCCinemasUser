@@ -4,7 +4,7 @@
       <div
         class="h-[400px] bg-no-repeat bg-center bg-cover"
         :style="{
-          backgroundImage: `url(https://localhost:7253/${this.filmData?.background})`,
+          backgroundImage: `url(https://hkccinemas.azurewebsites.net/${this.filmData?.background})`,
         }"
       />
     </div>
@@ -13,7 +13,7 @@
         <div class="mr-4">
           <img
             class="min-w-[300px] max-w-[300px] object-cover mb-8"
-            :src="`https://localhost:7253/${this.filmData?.image}`"
+            :src="`https://hkccinemas.azurewebsites.net/${this.filmData?.image}`"
             alt=""
           />
           <Button watchBtn to="/cinemas" title="Đặt vé"> </Button>

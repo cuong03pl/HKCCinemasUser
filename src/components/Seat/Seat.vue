@@ -182,7 +182,6 @@ export default {
     },
 
     getShowDateById() {
-      console.log(this.data);
       axios
         .get(
           `https://hkccinemas.azurewebsites.net/api/ShowDates/${this?.data?.showDate.id}`
