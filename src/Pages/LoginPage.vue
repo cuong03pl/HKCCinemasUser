@@ -128,6 +128,10 @@ export default {
             this.message = "Username hoặc mật khẩu không chính xác";
             this.$refs.modal.handleOpenModal();
           }
+          if (err.response.status == 400) {
+            this.message = "Vui lòng nhập đầy đủ thông tin";
+            this.$refs.modal.handleOpenModal();
+          }
         });
     },
 
