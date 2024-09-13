@@ -183,7 +183,7 @@ export default {
         .then((res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};
-          this.message = res.data;
+          this.message = res.data[0].description || res.data;
         })
         .catch((err) => (this.errors = err.response.data.errors));
     },
