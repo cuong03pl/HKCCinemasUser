@@ -26,6 +26,13 @@ import axios from "axios";
 import store from "@/store/store";
 export default {
   components: { FilmItem, Pagination, Ticket },
+  watch: {
+    user(newUser) {
+      if (newUser?.id) {
+        this.getData();
+      }
+    },
+  },
   mounted() {
     this.getData();
   },
