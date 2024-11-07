@@ -51,7 +51,7 @@
                   v-for="(item, index) in showDate"
                   :data="item"
                   :key="index"
-                  :selectedId="selectedId"
+                  :selectedDate="selectedDate"
                   @handleChangeDate="getFilmsByShowDateAndCinemas"
                 />
               </div>
@@ -106,14 +106,15 @@ export default {
         )
         .then((res) => {
           this.showDate = res.data;
-          this.getFilmsByShowDateAndCinemas(res.data[0].id);
+          this.getFilmsByShowDateAndCinemas(res.data[0]);
         });
     },
-    getFilmsByShowDateAndCinemas(showDateId) {
-      this.selectedId = showDateId;
+    getFilmsByShowDateAndCinemas(showDate) {
+      this.selectedDate = showDate.date;
+      const dateOnly = showDate.date.split("T")[0];
       axios
         .get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetAllScheduleByShowDateAndCinemas/${showDateId}/${this?.cinemasId}`
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetAllScheduleByShowDateAndCinemas/${this.cinemasId}?date=${dateOnly}`
         )
         .then((res) => {
           this.scheduleList = res.data;

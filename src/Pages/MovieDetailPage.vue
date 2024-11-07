@@ -20,8 +20,41 @@
         </div>
         <FilmDetails :data="this.filmData" />
       </div>
+      <div v-if="showDate.length > 0" class="flex justify-center py-[56px]">
+        <div class="max-w-[760px] w-full">
+          <div class="font-bold text-[30px] text-textPrimary text-center mb-2">
+            Lịch chiếu phim
+          </div>
+
+          <div
+            class="w-full border border-solid border-[#ccc] rounded-lg min-h-[540px] py-4"
+          >
+            <div class="">
+              <div class="pb-[8px]">
+                <div class="px-[20px] flex items-center gap-2">
+                  <DateCard
+                    v-for="(item, index) in showDate"
+                    :data="item"
+                    :key="index"
+                    :selectedDate="selectedDate"
+                    @handleChangeDate="getScheduleByShowDateAndFilm"
+                  />
+                </div>
+              </div>
+              <div class="">
+                <MovieCard
+                  class="border-t border-solid border-[#ccc]"
+                  v-for="(item, index) in scheduleList"
+                  :key="index"
+                  :data="item"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <Cast :filmId="this.filmData?.id" />
-      <Trailer :filmId="this.filmData?.id" />
+      <!-- <Trailer :filmId="this.filmData?.id" /> -->
       <SimilarFilm :filmId="this.filmData?.id" />
       <CommentFilm :filmId="this.filmData?.id" />
     </div>
@@ -40,6 +73,8 @@ import Modal from "@/components/Modal/Modal.vue";
 import Seat from "@/components/Seat/Seat.vue";
 import CommentFilm from "@/components/CommentFilm/CommentFilm.vue";
 import axios from "axios";
+import DateCard from "@/components/DateCard/DateCard.vue";
+import MovieCard from "@/components/MovieCard/MovieCard.vue";
 
 export default {
   components: {
@@ -52,6 +87,8 @@ export default {
     Modal,
     Seat,
     CommentFilm,
+    DateCard,
+    MovieCard,
   },
   data() {
     return {
@@ -62,10 +99,13 @@ export default {
         class: "h-5 w-5",
       },
       filmId: this.$route.params.id,
+      showDate: [],
+      scheduleList: [],
     };
   },
   created() {
     this.getData();
+    this.getShowDateByFilmId();
   },
   watch: {
     "$route.params.id": function (newValue, oldValue) {
@@ -84,6 +124,36 @@ export default {
         })
         .catch((res) => console.log(res));
     },
+    getShowDateByFilmId() {
+      axios
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetShowDatesByFilmId/${this.$route.params.id}`
+        )
+        .then((res) => {
+          this.showDate = res?.data;
+          this.getScheduleByShowDateAndFilm(res?.data[0]);
+        })
+        .catch((res) => console.log(res));
+    },
+    getScheduleByShowDateAndFilm(showDate) {
+      console.log(showDate);
+
+      const dateOnly = showDate.date.split("T")[0];
+      this.selectedDate = showDate.date;
+
+      axios
+        .get(
+          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndFilm/${this.$route.params.id}?date=${dateOnly}`
+        )
+        .then((res) => {
+          this.scheduleList = res.data;
+          console.log(res);
+        })
+        .catch((error) => {
+          console.error("Error fetching schedules:", error);
+        });
+    },
+
     handleOpenModal() {
       this.$refs.modal.handleOpenModal();
     },

@@ -95,11 +95,17 @@
 import store from "@/store/store";
 import CloseIcon from "../components/icons/CloseIcon.vue";
 import { checkPayment, paymentConfig } from "../config/PaymentConfig";
-import { convertTime, convertTimeSpan, convertVND } from "@/config/functions";
+import {
+  convertTime,
+  convertTimeSpan,
+  convertVND,
+  generateOrderCode,
+} from "@/config/functions";
 import axios from "axios";
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
 import Modal from "@/components/Modal/Modal.vue";
 import router from "@/router";
+import QRCode from "qrcode";
 export default {
   props: {
     handleCloseModal: Function,
@@ -120,12 +126,16 @@ export default {
       return store.state.user;
     },
   },
-  mounted() {
-    this.getSchedule();
-    this.getTicket();
-    this.getSeats();
-
-    this.checkPay();
+  async mounted() {
+    try {
+      await this.getSchedule();
+      await this.getTicket();
+      await this.getSeats();
+      await this.createBooking();
+      // await this.checkPay();
+    } catch (error) {
+      console.error("Error during mounted lifecycle:", error);
+    }
   },
   data() {
     return {
@@ -142,73 +152,235 @@ export default {
     convertTimeSpan,
     convertTime,
     convertVND,
-    getSchedule() {
-      axios
-        .get(
+    async getSchedule() {
+      try {
+        const res = await axios.get(
           `https://hkccinemas.azurewebsites.net/api/Schedules/${this.scheduleId}`
-        )
-        .then((res) => {
-          this.schedule = res.data;
-        });
+        );
+        this.schedule = res.data;
+      } catch (error) {
+        console.error("Error fetching schedule:", error);
+      }
     },
-    getTicket() {
-      axios
-        .get(
+    async getTicket() {
+      try {
+        const res = await axios.get(
           `https://hkccinemas.azurewebsites.net/api/Tickets/${this.ticketId}`
-        )
-        .then((res) => {
-          this.ticket = res.data;
-        });
+        );
+        this.ticket = res.data;
+      } catch (error) {
+        console.error("Error fetching ticket:", error);
+      }
     },
 
-    getSeats() {
-      const formData = new FormData();
-      this.seatIds.forEach((item) => {
-        formData.append("seatIds[]", item);
-      });
-      axios
-        .post(`https://hkccinemas.azurewebsites.net/GetSeatsByIds`, formData)
-        .then((res) => {
-          this.seats = res.data;
+    async getSeats() {
+      try {
+        const formData = new FormData();
+        this.seatIds.forEach((item) => {
+          formData.append("seatIds[]", item);
         });
+        const res = await axios.post(
+          `https://hkccinemas.azurewebsites.net/GetSeatsByIds`,
+          formData
+        );
+        this.seats = res.data;
+      } catch (error) {
+        console.error("Error fetching seats:", error);
+      }
     },
-    createBooking() {
-      const formData = new FormData();
-      formData.append("userId", this.user.user.id);
-      formData.append("ticketId", this.ticket.id);
-      this.seatIds.forEach((item) => {
-        formData.append("seatIds[]", item);
-      });
-      axios
-        .post(
+    async createBooking() {
+      try {
+        const orderCode = generateOrderCode();
+        const formData = new FormData();
+
+        formData.append("orderCode", orderCode);
+        formData.append("userId", this.user.user.id);
+        formData.append("ticketId", this.ticket.id);
+        this.seatIds.forEach((item) => {
+          formData.append("seatIds[]", item);
+        });
+        const res = await axios.post(
           "https://hkccinemas.azurewebsites.net/api/BookingUser",
           formData,
           {
             headers: { "Content-Type": "multipart/form-data" },
           }
-        )
-        .then((res) => {
-          clearInterval(this.intervalId);
-          this.message = "Đặt vé thành công";
-          this.$refs.modal.handleOpenModal();
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+        );
+
+        clearInterval(this.intervalId);
+        this.message = "Đặt vé thành công";
+        await this.sendMail(orderCode);
+        this.$refs.modal.handleOpenModal();
+      } catch (error) {
+        console.error("Error creating booking:", error);
+      }
     },
-    checkPay() {
+    async checkPay() {
       this.intervalId = setInterval(async () => {
-        const paymentSuccess = await checkPayment();
-        if (paymentSuccess) {
-          clearInterval(this.intervalId);
-          this.createBooking();
-          return;
+        try {
+          const paymentSuccess = await this.checkPayment();
+          if (paymentSuccess) {
+            clearInterval(this.intervalId);
+            await this.createBooking();
+          }
+        } catch (error) {
+          console.error("Error checking payment:", error);
         }
       }, 3000);
     },
 
     handleCloseModal() {
-      router.push("/myticket");
+      this.$router.push("/myticket");
+    },
+    async uploadImageToServer(base64Image) {
+      const url = "https://hkccinemas.azurewebsites.net/api/ImageUpload/upload";
+
+      const now = Date.now();
+      const randomSixDigits = Math.floor(100000 + Math.random() * 900000);
+      const fileName = `${now}_${randomSixDigits}.png`;
+      // Chuyển đổi base64 thành Blob
+      const base64Data = base64Image.split(",")[1];
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const blob = new Blob([new Uint8Array(byteNumbers)], {
+        type: "image/png",
+      });
+
+      const formData = new FormData();
+      formData.append("image", blob, fileName); // Gửi ảnh với tên file là image.png
+
+      try {
+        const response = await axios.post(url, formData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+
+        return response.data.url; // Trả về đường dẫn hình ảnh đã được tải lên
+      } catch (error) {
+        console.error("Gửi ảnh thất bại:", error);
+        throw error;
+      }
+    },
+
+    async generateQRCode(orderCode) {
+      console.log(orderCode);
+      try {
+        const qrCodeDataUrl = await QRCode.toDataURL(orderCode);
+        return qrCodeDataUrl;
+      } catch (error) {
+        console.error("Error generating QR code:", error);
+        return "";
+      }
+    },
+    async sendMail(orderCode) {
+      const qrcodeUrl = await this.generateQRCode(orderCode);
+      const urlImg =
+        "https://hkccinemas.azurewebsites.net" +
+        (await this.uploadImageToServer(qrcodeUrl));
+      const email_template = `
+    <div class="bg-white max-w-[640px] min-w-[500px]">
+      <div class="py-[28px] px-[24px] border-b border-solid border-[#ccc]">
+        <div class="text-[#21262c] font-bold text-[22px] text-center">
+          ${this.schedule?.film?.title}
+        </div>
+        <div class="text-[#1d9ec9] font-bold text-[16px] text-center">
+         ${this.schedule?.cinemas?.name}
+        </div>
+        <div class="text-[14px] text-center">
+          ${this.schedule?.cinemas?.address}
+        </div>
+      </div>
+      <div class="py-[24px] border-b border-solid border-[#ccc]">
+        <div class="text-center">MÃ VÉ</div>
+        <div class="text-[28px] font-bold text-[#21262c] text-center">
+          ${orderCode}
+        </div>
+        <div class="flex justify-center">
+          <img
+            height="auto"
+            src="${urlImg}"
+            style="display: block; height: auto; width: 220px; font-size: 14px"
+            class="CToWUd a6T"
+          />
+        </div>
+        <div class="flex flex-col justify-center items-center py-[24px]">
+          <span>SUẤT CHIẾU</span>
+          <span class="font-medium text-[22px]">${convertTimeSpan(
+            this.schedule?.startTime
+          )} -
+              ${convertTimeSpan(this.schedule?.endTime)}  ${convertTime(
+        this.schedule?.showDate?.date
+      )}</span>
+        </div>
+      </div>
+      <div class="px-[24px] pb-[32px]">
+        <div
+          class="flex justify-between p-[12px] border-dashed border-b-[1px] border-[#bfccd9]"
+        >
+          <span class="text-[16px] text-[#5a7087]">Phòng chiếu</span>
+          <span class="text-[16px] font-bold">${
+            this.schedule?.room?.roomName
+          }</span>
+        </div>
+
+        <div
+          class="flex justify-between p-[12px] border-dashed border-b-[1px] border-[#bfccd9]"
+        >
+          <span class="text-[16px] text-[#5a7087]">Ghế</span>
+          <span class="text-[16px] font-bold">${this.seats
+            ?.map((item) => item.name)
+            .join(", ")}</span>
+
+        </div>
+
+        <div
+          class="flex justify-between p-[12px] border-dashed border-b-[1px] border-[#bfccd9]"
+        >
+          <span class="text-[16px] text-[#5a7087]">Tổng tiền</span>
+          <span class="text-[16px] font-bold">${convertVND(
+            this.ticket?.price * this.seats?.length
+          )} VND</span>
+        </div>
+
+        <div
+          class="flex justify-between p-[12px] border-dashed border-b-[1px] border-[#bfccd9]"
+        >
+          <span class="text-[16px] text-[#5a7087]">Số tiền giảm giá</span>
+          <span class="text-[16px] font-bold">0 VND</span>
+        </div>
+
+        <div
+          class="flex justify-between p-[12px] border-dashed border-b-[1px] border-[#bfccd9]"
+        >
+          <span class="text-[16px] text-[#5a7087]">Số tiền thanh toán</span>
+          <span class="text-[16px] font-bold">${convertVND(
+            this.ticket?.price * this.seats?.length
+          )} VND</span>
+        </div>
+      </div>
+    </div>`;
+
+      const formData = new FormData();
+      formData.append("To", "cuongculebarca@gmail.com");
+      formData.append("Subject", "Xác nhận vé xem phim");
+      formData.append("Body", email_template);
+
+      try {
+        await axios.post(
+          "https://hkccinemas.azurewebsites.net/api/SendMail",
+          formData,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+          }
+        );
+        console.log("Email đã được gửi thành công!");
+      } catch (error) {
+        console.error("Gửi email thất bại:", error);
+      }
     },
   },
 };

@@ -1,6 +1,6 @@
 <template>
   <div class="block w-full px-4 py-4 text-left">
-    <div class="grid grid-cols-4 gap-4 gap-4">
+    <div class="grid grid-cols-4 gap-4">
       <div class="col-span-1">
         <div class="w-full">
           <img
@@ -39,24 +39,23 @@
             </div>
           </div>
         </div>
-        <div class=" ">
-          <div class="mb-4 mt-4">
-            <div class="mb-2 text-sm font-semibold text-gray-400">
-              2D Phụ đề
+        <div class="text-white text-[14px]">
+          {{ data?.cinemas?.name + "  |  " + data?.cinemas?.address }}
+        </div>
+        <div class="mb-4 mt-2">
+          <div class="mb-2 text-sm font-semibold text-gray-400">2D Phụ đề</div>
+          <div class="flex justify-between">
+            <div
+              class="flex items-center whitespace-nowrap rounded-md border border-sky-400 bg-sky-100/5 px-2 py-1 text-center text-sky-600"
+            >
+              <strong class="text-md font-semibold">{{
+                convertTimeSpan(data.startTime)
+              }}</strong>
+              ~ {{ convertTimeSpan(data?.endTime) }}
             </div>
-            <div class="flex justify-between">
-              <div
-                class="flex items-center whitespace-nowrap rounded-md border border-sky-400 bg-sky-100/5 px-2 py-1 text-center text-sky-600"
-              >
-                <strong class="text-md font-semibold">{{
-                  convertTimeSpan(data.startTime)
-                }}</strong>
-                ~ {{ convertTimeSpan(data?.endTime) }}
-              </div>
-              <div class="">
-                <Button watchBtn @click="handleBook(data)" title="Đặt vé">
-                </Button>
-              </div>
+            <div class="">
+              <Button watchBtn @click="handleBook(data)" title="Đặt vé">
+              </Button>
             </div>
           </div>
         </div>

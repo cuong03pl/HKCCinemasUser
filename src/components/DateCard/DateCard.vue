@@ -1,8 +1,8 @@
 <template>
   <div
-    @click="handleChangeDate(data.id)"
+    @click="handleChangeDate(data)"
     :class="{
-      '!border-pink-500': selectedId == data.id,
+      '!border-pink-500': selectedDate == data.date,
     }"
     class="w-16 cursor-pointer overflow-hidden rounded border py-0 text-center transition-all border-gray-300 hover:border-gray-400"
   >
@@ -25,7 +25,7 @@ import { convertTime, getDayOfWeek, isCurrentDay } from "@/config/functions";
 export default {
   props: {
     data: Object,
-    selectedId: Number,
+    selectedDate: Date,
   },
   data() {
     return {
@@ -37,9 +37,9 @@ export default {
     convertTime,
     getDayOfWeek,
     isCurrentDay,
-    handleChangeDate(id) {
-      this.$emit("handleChangeDate", id);
-      this.selectDate = id;
+    handleChangeDate(date) {
+      this.$emit("handleChangeDate", date);
+      this.selectDate = date;
     },
   },
 };
