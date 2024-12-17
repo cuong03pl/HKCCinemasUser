@@ -25,7 +25,7 @@ export const routes = [
       { path: "/upcoming", component: UpcomingFilmPage },
       { path: "/cinemas", component: CinemasPage },
       { path: "/cinemas/detail/:id", component: CinemasDetailPage },
-      { path: "/search/:q", component: SearchPage },
+      { path: "/search", component: SearchPage },
       { path: "/category/:id", component: CategoryFilmPage },
       { path: "/favourite", component: FavouritePage },
       { path: "/pay", component: PaymentPage, name: "pay" },

@@ -3,9 +3,7 @@
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
-        <span class="text-[24px] font-bold"
-          >Kết quả của {{ this.$route.params.q }}</span
-        >
+        <span class="text-[24px] font-bold">Kết quả của: {{ q }}</span>
       </div>
     </div>
 
@@ -16,10 +14,6 @@
       </div>
     </div>
     <!-- pagination -->
-
-    <div class="mt-5 flex justify-center">
-      <Pagination />
-    </div>
   </div>
 </template>
 
@@ -35,14 +29,21 @@ export default {
   data() {
     return {
       films: [],
+      q: this.$route.query.q || "",
     };
+  },
+  watch: {
+    "$route.query.q"(newVal, oldVal) {
+      this.q = newVal;
+      this.getData();
+    },
   },
   methods: {
     getData() {
       axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Films/search/${this.$route.params.q}`
-        )
+        .get(`https://hkccinemas.azurewebsites.net/api/Films/search`, {
+          params: { Keyword: this.q },
+        })
         .then((res) => {
           console.log(res);
           this.films = res.data;

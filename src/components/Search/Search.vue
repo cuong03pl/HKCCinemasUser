@@ -20,8 +20,7 @@
     <div class="w-[1px] bg-[#1618231f] absolute right-[52px] h-full"></div>
 
     <!-- button search -->
-    <router-link
-      :to="`/search/${searchValue}`"
+    <button
       @click="handleClear"
       :class="{
         'block h-[46px] w-[52px]': true,
@@ -29,11 +28,12 @@
       }"
     >
       <button
-        class="flex items-center absolute right-0 justify-center h-[46px] w-[52px] hover:bg-[#16182308] rounded-r-[92px]"
+        @click="handleSearch"
+        class="flex items-center right-0 justify-center h-[46px] w-[52px] hover:bg-[#16182308] rounded-r-[92px]"
       >
         <SearchIcon class="h-[20px] w-[20px]" />
       </button>
-    </router-link>
+    </button>
   </div>
 </template>
 
@@ -50,6 +50,9 @@ export default {
   methods: {
     handleClear() {
       this.searchValue = "";
+    },
+    handleSearch() {
+      this.$router.push({ path: "/search", query: { q: this.searchValue } });
     },
   },
 };
