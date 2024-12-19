@@ -56,11 +56,16 @@ export default defineComponent({
   mounted() {
     this.getData();
   },
+  watch: {
+    filmId(newValue, oldValue) {
+      this.getData();
+    },
+  },
   methods: {
     getData() {
       axios
         .get(
-          `https://hkccinemas.azurewebsites.net/api/Films/getSimilarFilm/${this.$route.params.id}`
+          `https://hkccinemas.azurewebsites.net/api/Films/getSimilarFilm/${this.filmId}`
         )
         .then((res) => {
           this.similarFilms = res.data;

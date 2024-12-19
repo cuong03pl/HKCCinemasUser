@@ -103,19 +103,20 @@ export default {
       scheduleList: [],
     };
   },
-  created() {
-    this.getData();
-    this.getShowDateByFilmId();
+  async created() {
+    await this.getData();
+    await this.getShowDateByFilmId();
   },
   watch: {
     "$route.params.id": function (newValue, oldValue) {
       this.filmId = this.$route.params.id;
       this.getData();
+      this.getShowDateByFilmId();
     },
   },
   methods: {
-    getData() {
-      axios
+    async getData() {
+      await axios
         .get(
           `https://hkccinemas.azurewebsites.net/api/Films/${this.$route.params.id}`
         )
@@ -124,8 +125,8 @@ export default {
         })
         .catch((res) => console.log(res));
     },
-    getShowDateByFilmId() {
-      axios
+    async getShowDateByFilmId() {
+      await axios
         .get(
           `https://hkccinemas.azurewebsites.net/api/Schedules/GetShowDatesByFilmId/${this.$route.params.id}`
         )
@@ -135,13 +136,11 @@ export default {
         })
         .catch((res) => console.log(res));
     },
-    getScheduleByShowDateAndFilm(showDate) {
-      console.log(showDate);
-
+    async getScheduleByShowDateAndFilm(showDate) {
       const dateOnly = showDate.date.split("T")[0];
       this.selectedDate = showDate.date;
 
-      axios
+      await axios
         .get(
           `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndFilm/${this.$route.params.id}?date=${dateOnly}`
         )
