@@ -26,6 +26,7 @@
 </template>
 
 <script>
+import { getTrailerById } from "@/services/FetchAPI";
 import axios from "axios";
 
 export default {
@@ -43,9 +44,7 @@ export default {
   methods: {
     async getTrailer() {
       try {
-        const response = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Trailers/${this.filmId}`
-        );
+        const response = await getTrailerById(this.filmId);
         this.trailer = response.data[0];
       } catch (error) {
         this.error = "Failed to fetch data";

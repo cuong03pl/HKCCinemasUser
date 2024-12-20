@@ -29,6 +29,7 @@ import "swiper/css/navigation";
 import Images from "../Images/Images.vue";
 import axios from "axios";
 import FilmItem from "../FilmList/FilmItem.vue";
+import { getSimilarFilm } from "@/services/FetchAPI";
 
 export default defineComponent({
   name: "swiper-example-loop",
@@ -63,10 +64,7 @@ export default defineComponent({
   },
   methods: {
     getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Films/getSimilarFilm/${this.filmId}`
-        )
+      getSimilarFilm(this.filmId)
         .then((res) => {
           this.similarFilms = res.data;
         })

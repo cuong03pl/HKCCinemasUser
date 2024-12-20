@@ -1,5 +1,8 @@
 <template>
-  <div class="max-w-[1152px] w-full h-full min-h-[100vh] py-5">
+  <div
+    v-if="!isLoading"
+    class="max-w-[1152px] w-full h-full min-h-[100vh] py-5"
+  >
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
@@ -13,41 +16,42 @@
         <FilmItem :data="item" />
       </div>
     </div>
-    <!-- pagination -->
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import { SearchFilm } from "@/services/FetchAPI";
 import axios from "axios";
 export default {
-  components: { FilmItem, Pagination },
-  mounted() {
-    this.getData();
+  components: { FilmItem, Pagination, Spinner },
+  async mounted() {
+    await this.getData();
+    this.isLoading = false;
   },
   data() {
     return {
       films: [],
       q: this.$route.query.q || "",
+      isLoading: true,
     };
   },
   watch: {
-    "$route.query.q"(newVal, oldVal) {
+    async "$route.query.q"(newVal, oldVal) {
       this.q = newVal;
-      this.getData();
+      await this.getData();
     },
   },
   methods: {
-    getData() {
-      axios
-        .get(`https://hkccinemas.azurewebsites.net/api/Films/search`, {
-          params: { Keyword: this.q },
-        })
-        .then((res) => {
-          console.log(res);
-          this.films = res.data;
-        });
+    async getData() {
+      await SearchFilm({
+        params: { Keyword: this.q },
+      }).then((res) => {
+        this.films = res.data;
+      });
     },
   },
 };

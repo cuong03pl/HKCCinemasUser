@@ -28,6 +28,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import CastItem from "./CastItem.vue";
 import axios from "axios";
+import { getActorByFimlId } from "@/services/FetchAPI";
 
 export default defineComponent({
   name: "swiper-example-loop",
@@ -51,8 +52,8 @@ export default defineComponent({
       casts: [],
     };
   },
-  mounted() {
-    this.getData();
+  async mounted() {
+    await this.getData();
   },
   watch: {
     filmId(newFilmId, oldFilmId) {
@@ -60,11 +61,8 @@ export default defineComponent({
     },
   },
   methods: {
-    getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Actors/getActorByFimlId/${this?.filmId}`
-        )
+    async getData() {
+      await getActorByFimlId(this?.filmId)
         .then((res) => {
           this.casts = res.data;
         })

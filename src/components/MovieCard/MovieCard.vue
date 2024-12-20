@@ -81,6 +81,12 @@ import Seat from "../Seat/Seat.vue";
 import axios from "axios";
 import Button from "../Button/Button.vue";
 import store from "@/store/store";
+import {
+  getAllCategoriesByFilmId,
+  GetScheduleByShowDateAndCinemasAndFilm,
+  GetSeatByRoomId,
+  GetTicketByScheduleId,
+} from "@/services/FetchAPI";
 
 export default {
   components: { Modal, Seat, Button },
@@ -113,36 +119,26 @@ export default {
     },
 
     getCategoryFilm() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Categories/getAllCategoriesByFilmId/${this.data?.film?.id}`
-        )
-        .then((res) => {
-          this.categoryFilms = res.data;
-        });
+      getAllCategoriesByFilmId(this.data?.film?.id).then((res) => {
+        this.categoryFilms = res.data;
+      });
     },
     getSeatByRoomId() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/GetSeatByRoomId/${this?.data.room.id}`
-        )
-        .then((res) => {
-          this.seats = res.data;
-        });
+      GetSeatByRoomId(this?.data.room.id).then((res) => {
+        this.seats = res.data;
+      });
     },
     getTicketByScheduleId() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Tickets/GetTicketByScheduleId/${this?.data.id}`
-        )
-        .then((res) => {
-          this.ticket = res.data;
-        });
+      GetTicketByScheduleId(this?.data.id).then((res) => {
+        this.ticket = res.data;
+      });
     },
     async getSchedule() {
       try {
-        const response = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndCinemasAndFilm/${this?.data?.showDate?.id}/${this?.data?.cinemas?.id}/${this?.data?.film?.id}`
+        const response = await GetScheduleByShowDateAndCinemasAndFilm(
+          this?.data?.showDate?.id,
+          this?.data?.cinemas?.id,
+          this?.data?.film?.id
         );
         this.scheduleId = response.id;
       } catch (error) {

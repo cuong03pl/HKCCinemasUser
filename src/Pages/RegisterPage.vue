@@ -125,6 +125,7 @@ import { RouterLink } from "vue-router";
 import axios from "axios";
 import Modal from "@/components/Modal/Modal.vue";
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
+import { register } from "@/services/FetchAPI";
 export default {
   components: {
     Button,
@@ -166,20 +167,15 @@ export default {
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
     },
-    registerAccount() {
+    async registerAccount() {
       var formData = new FormData();
       formData.append("email", this.email);
       formData.append("username", this.username);
       formData.append("password", this.password);
       formData.append("confirmpassword", this.confirmPassword);
-      axios
-        .post(
-          "https://hkccinemas.azurewebsites.net/api/Account/register",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-          }
-        )
+      await register(formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
         .then((res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};

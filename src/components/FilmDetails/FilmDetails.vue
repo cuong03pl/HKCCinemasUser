@@ -66,6 +66,11 @@ import FavouriteIcon from "../icons/FavouriteIcon.vue";
 import { convertTime } from "../../config/functions";
 import axios from "axios";
 import store from "@/store/store";
+import {
+  createFavourites,
+  deleteFavourite,
+  isFavourited,
+} from "@/services/FetchAPI";
 export default {
   components: { Button, Genres, Director },
   data() {
@@ -102,33 +107,24 @@ export default {
       const formData = new FormData();
       formData.append("userID", this.user.id);
       formData.append("filmId", filmId);
-      axios
-        .post(`https://hkccinemas.azurewebsites.net/api/Favourites`, formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
-        .then((res) => {
-          this.isFavourited();
-        });
+      createFavourites(formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      }).then((res) => {
+        this.isFavourited();
+      });
     },
     handelRemoveFavourite(filmId) {
-      axios
-        .delete(
-          `https://hkccinemas.azurewebsites.net/api/Favourites/deleteFavourite/${filmId}/${this.user.id}`
-        )
+      deleteFavourite(filmId, this.user.id)
         .then((res) => {
           this.isFavourited();
         })
         .catch((err) => console.log(err));
     },
     isFavourited() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Favourites/isFavourited/${this.$route.params.id}/${this.user?.id}`
-        )
-        .then((res) => {
-          if (res.data) this.isSelected = true;
-          else this.isSelected = false;
-        });
+      isFavourited(this.$route.params.id, this.user?.id).then((res) => {
+        if (res.data) this.isSelected = true;
+        else this.isSelected = false;
+      });
     },
   },
   mounted() {},

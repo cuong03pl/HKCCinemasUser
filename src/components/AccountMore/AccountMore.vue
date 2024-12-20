@@ -37,6 +37,7 @@ import Menu from "../Menu/Menu.vue";
 import UserIcon from "../icons/UserIcon.vue";
 import LogoutIcon from "../icons/LogoutIcon.vue";
 import FavouriteIcon from "../icons/FavouriteIcon.vue";
+import { getProfile } from "@/services/FetchAPI";
 
 export default {
   components: { Images, Button, Tippy, Menu, UserIcon },
@@ -81,17 +82,16 @@ export default {
       userMenuData: [{}],
     };
   },
-  mounted() {
-    this.GetCurrentUser();
+  async mounted() {
+    await this.GetCurrentUser();
   },
   methods: {
-    GetCurrentUser() {
-      axios
-        .get("https://hkccinemas.azurewebsites.net/api/Account/profile", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
-          },
-        })
+    async GetCurrentUser() {
+      await getProfile({
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
         .then((res) => {
           this.currentUser = res.data;
           this.$store.commit("setUser", res.data);

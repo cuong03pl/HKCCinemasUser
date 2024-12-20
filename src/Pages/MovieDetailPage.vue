@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-[1152px] w-full h-full">
+  <div v-if="!isLoading" class="max-w-[1152px] w-full h-full">
     <div class="relative">
       <div
         class="h-[400px] bg-no-repeat bg-center bg-cover"
@@ -59,6 +59,7 @@
       <CommentFilm :filmId="this.filmData?.id" />
     </div>
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
@@ -75,6 +76,12 @@ import CommentFilm from "@/components/CommentFilm/CommentFilm.vue";
 import axios from "axios";
 import DateCard from "@/components/DateCard/DateCard.vue";
 import MovieCard from "@/components/MovieCard/MovieCard.vue";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import {
+  getFilmById,
+  GetScheduleByShowDateAndFilm,
+  GetShowDatesByFilmId,
+} from "@/services/FetchAPI";
 
 export default {
   components: {
@@ -89,6 +96,7 @@ export default {
     CommentFilm,
     DateCard,
     MovieCard,
+    Spinner,
   },
   data() {
     return {
@@ -101,11 +109,14 @@ export default {
       filmId: this.$route.params.id,
       showDate: [],
       scheduleList: [],
+      isLoading: true,
     };
   },
   async created() {
+    this.isLoading = true;
     await this.getData();
     await this.getShowDateByFilmId();
+    this.isLoading = false;
   },
   watch: {
     "$route.params.id": function (newValue, oldValue) {
@@ -116,20 +127,14 @@ export default {
   },
   methods: {
     async getData() {
-      await axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Films/${this.$route.params.id}`
-        )
+      await getFilmById(this.$route.params.id)
         .then((res) => {
           this.filmData = res.data;
         })
         .catch((res) => console.log(res));
     },
     async getShowDateByFilmId() {
-      await axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetShowDatesByFilmId/${this.$route.params.id}`
-        )
+      await GetShowDatesByFilmId(this.$route.params.id)
         .then((res) => {
           this.showDate = res?.data;
           this.getScheduleByShowDateAndFilm(res?.data[0]);
@@ -140,10 +145,7 @@ export default {
       const dateOnly = showDate.date.split("T")[0];
       this.selectedDate = showDate.date;
 
-      await axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetScheduleByShowDateAndFilm/${this.$route.params.id}?date=${dateOnly}`
-        )
+      await GetScheduleByShowDateAndFilm(this.$route.params.id, dateOnly)
         .then((res) => {
           this.scheduleList = res.data;
           console.log(res);

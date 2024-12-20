@@ -49,6 +49,11 @@ import axios from "axios";
 import MoreIcon from "../icons/MoreIcon.vue";
 import { Tippy } from "vue-tippy";
 import Menu from "../Menu/Menu.vue";
+import {
+  checkCommentCurrentUser,
+  deleteComment,
+  getUserById,
+} from "@/services/FetchAPI";
 export default {
   components: { Images, MoreIcon, Tippy, Menu },
   props: {
@@ -92,9 +97,7 @@ export default {
   methods: {
     async getUser() {
       try {
-        const response = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Users/getUserById/${this.data?.userID}`
-        );
+        const response = await getUserById(this.data?.userID);
         this.user = response?.data;
       } catch (error) {
         this.error = "Failed to fetch data";
@@ -103,15 +106,12 @@ export default {
     },
     async checkCommentCurrentUser() {
       try {
-        const response = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Comments/checkCommentCurrentUser`,
-          {
-            params: {
-              userId: this.currentUserID,
-              cmtId: this.data.id,
-            },
-          }
-        );
+        const response = await checkCommentCurrentUser({
+          params: {
+            userId: this.currentUserID,
+            cmtId: this.data.id,
+          },
+        });
         this.isCommentUser = response.data;
       } catch (error) {
         this.error = "Failed to fetch data";
@@ -120,9 +120,7 @@ export default {
     },
     async handleDeleteComment() {
       try {
-        const response = await axios.delete(
-          `https://hkccinemas.azurewebsites.net/api/Comments/deleteComment/${this.data?.id}`
-        );
+        const response = await deleteComment(this.data?.id);
         this.$emit("getData");
       } catch (error) {
         this.error = "Failed to fetch data";

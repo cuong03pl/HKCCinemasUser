@@ -17,6 +17,7 @@
 </template>
 
 <script>
+import { getTrailerById } from "@/services/FetchAPI";
 import axios from "axios";
 
 export default {
@@ -38,8 +39,7 @@ export default {
   },
   methods: {
     getData() {
-      axios
-        .get(`https://hkccinemas.azurewebsites.net/api/Trailers/${this.filmId}`)
+      getTrailerById(this.filmId)
         .then((res) => {
           this.trailers = res.data;
         })

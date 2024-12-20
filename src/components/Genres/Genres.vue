@@ -12,6 +12,7 @@
 </template>
 
 <script>
+import { getAllCategoriesByFilmId } from "@/services/FetchAPI";
 import axios from "axios";
 
 export default {
@@ -28,10 +29,7 @@ export default {
   },
   methods: {
     getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Categories/getAllCategoriesByFilmId/${this?.filmId}`
-        )
+      getAllCategoriesByFilmId(this?.filmId)
         .then((res) => {
           this.genresList = res.data;
         })

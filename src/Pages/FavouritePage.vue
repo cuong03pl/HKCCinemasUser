@@ -1,5 +1,8 @@
 <template>
-  <div class="max-w-[1152px] w-full h-full min-h-[100vh] py-5">
+  <div
+    v-if="!isLoading"
+    class="max-w-[1152px] w-full h-full min-h-[100vh] py-5"
+  >
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
@@ -16,21 +19,26 @@
       </div>
     </div>
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
-import store from "@/store/store";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import { getFavouritesByUserId } from "@/services/FetchAPI";
 import axios from "axios";
 export default {
-  components: { FilmItem, Pagination },
-  mounted() {
-    this.getData();
+  components: { FilmItem, Pagination, Spinner },
+  async mounted() {
+    this.isLoading = true;
+    await this.getData();
+    this.isLoading = false;
   },
   data() {
     return {
       films: [],
+      isLoading: true,
     };
   },
   computed: {
@@ -39,19 +47,15 @@ export default {
     },
   },
   watch: {
-    user: function (newValue, oldValue) {
-      this.getData();
+    user: async function (newValue, oldValue) {
+      await this.getData();
     },
   },
   methods: {
-    getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Favourites/getFavouritesByUserId/${this.user?.id}`
-        )
-        .then((res) => {
-          this.films = res.data;
-        });
+    async getData() {
+      await getFavouritesByUserId(this.user?.id).then((res) => {
+        this.films = res.data;
+      });
     },
   },
 };

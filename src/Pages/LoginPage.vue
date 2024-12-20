@@ -83,6 +83,7 @@ import Modal from "@/components/Modal/Modal.vue";
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
 import axios from "axios";
 import router from "@/router";
+import { getProfile, Login } from "@/services/FetchAPI";
 export default {
   components: {
     Button,
@@ -101,25 +102,18 @@ export default {
     };
   },
   methods: {
-    handleLogin() {
+    async handleLogin() {
       const formData = new FormData();
       formData.append("username", this.username);
       formData.append("password", this.password);
-      axios
-        .post(
-          "https://hkccinemas.azurewebsites.net/api/Account/login",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-          }
-        )
-        .then((res) => {
+      await Login(formData)
+        .then(async (res) => {
           this.$refs.modal.handleOpenModal();
           this.errors = {};
           if (res.status == 200) {
             localStorage.setItem("token", res.data);
             this.message = "Đăng nhập thành công";
-            this.GetCurrentUser();
+            await this.GetCurrentUser();
             this.$router.push("/");
           }
         })
@@ -135,13 +129,12 @@ export default {
         });
     },
 
-    GetCurrentUser() {
-      axios
-        .get("https://hkccinemas.azurewebsites.net/api/Account/profile", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
-          },
-        })
+    async GetCurrentUser() {
+      await getProfile({
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
         .then((res) => {
           this.currentUser = res.data;
           this.$store.commit("setUser", res.data);

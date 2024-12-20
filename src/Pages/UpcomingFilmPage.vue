@@ -45,6 +45,7 @@ import Pagination from "@/components/Pagination/Pagination.vue";
 import SearchIcon from "@/components/icons/SearchIcon.vue";
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import axios from "axios";
+import { GetUpcomingFilms } from "@/services/FetchAPI";
 
 export default {
   components: {
@@ -59,16 +60,14 @@ export default {
       films: [],
     };
   },
-  created() {
-    this.getData();
+  async created() {
+    await this.getData();
   },
   methods: {
-    getData() {
-      axios
-        .get(`https://hkccinemas.azurewebsites.net/api/Films/getUpcomingFilms`)
-        .then((res) => {
-          this.films = res.data;
-        });
+    async getData() {
+      await GetUpcomingFilms().then((res) => {
+        this.films = res.data;
+      });
     },
   },
 };

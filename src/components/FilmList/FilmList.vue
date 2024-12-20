@@ -30,6 +30,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import FilmItem from "./FilmItem.vue";
 import axios from "axios";
+import { getFilmList } from "@/services/FetchAPI";
 
 export default defineComponent({
   name: "swiper-example-loop",
@@ -59,11 +60,9 @@ export default defineComponent({
   },
   methods: {
     getData() {
-      axios
-        .get(`https://hkccinemas.azurewebsites.net/api/Films/${this.params}`)
-        .then((res) => {
-          this.films = res.data;
-        });
+      getFilmList(this.params).then((res) => {
+        this.films = res.data;
+      });
     },
   },
 });

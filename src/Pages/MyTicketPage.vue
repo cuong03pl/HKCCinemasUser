@@ -1,5 +1,8 @@
 <template>
-  <div class="max-w-[1152px] w-full h-full min-h-[100vh] py-5">
+  <div
+    v-if="!isLoading"
+    class="max-w-[1152px] w-full h-full min-h-[100vh] py-5"
+  >
     <!-- header -->
     <div class="flex justify-between">
       <div class="">
@@ -16,6 +19,7 @@
       />
     </div>
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
@@ -24,21 +28,25 @@ import Ticket from "@/components/Ticket/Ticket.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import axios from "axios";
 import store from "@/store/store";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import { getMyTickets } from "@/services/FetchAPI";
 export default {
-  components: { FilmItem, Pagination, Ticket },
+  components: { FilmItem, Pagination, Ticket, Spinner },
   watch: {
-    user(newUser) {
+    async user(newUser) {
       if (newUser?.id) {
-        this.getData();
+        await this.getData();
       }
     },
   },
-  mounted() {
-    this.getData();
+  async mounted() {
+    await this.getData();
+    this.isLoading = false;
   },
   data() {
     return {
       tickets: [],
+      isLoading: true,
     };
   },
   computed: {
@@ -47,14 +55,10 @@ export default {
     },
   },
   methods: {
-    getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/BookingUser/${this.user?.id}`
-        )
-        .then((res) => {
-          this.tickets = res.data;
-        });
+    async getData() {
+      await getMyTickets(this.user?.id).then((res) => {
+        this.tickets = res.data;
+      });
     },
   },
 };

@@ -24,11 +24,12 @@
 <script>
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
+import { getAllFilmByCategory } from "@/services/FetchAPI";
 import axios from "axios";
 export default {
   components: { FilmItem, Pagination },
-  mounted() {
-    this.getData();
+  async mounted() {
+    await this.getData();
   },
   data() {
     return {
@@ -36,15 +37,10 @@ export default {
     };
   },
   methods: {
-    getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Films/GetAllFilmByCategory/${this.$route.params.id}`
-        )
-        .then((res) => {
-          console.log(res);
-          this.films = res.data;
-        });
+    async getData() {
+      await getAllFilmByCategory(this.$route.params.id).then((res) => {
+        this.films = res.data;
+      });
     },
   },
 };

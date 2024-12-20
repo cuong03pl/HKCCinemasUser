@@ -106,6 +106,14 @@ import NotifyModal from "@/components/Modal/NotifyModal.vue";
 import Modal from "@/components/Modal/Modal.vue";
 import router from "@/router";
 import QRCode from "qrcode";
+import {
+  createBookingUser,
+  getScheduleById,
+  GetSeatsByIds,
+  getTicketById,
+  sendMail,
+  uploadImage,
+} from "@/services/FetchAPI";
 export default {
   props: {
     handleCloseModal: Function,
@@ -144,6 +152,7 @@ export default {
       seats: [],
       message: "",
       intervalId: null,
+      baseImageUrl: import.meta.env.VITE_IMAGE_URL,
     };
   },
   components: { CloseIcon, NotifyModal, Modal },
@@ -154,9 +163,7 @@ export default {
     convertVND,
     async getSchedule() {
       try {
-        const res = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/${this.scheduleId}`
-        );
+        const res = await getScheduleById(this.scheduleId);
         this.schedule = res.data;
       } catch (error) {
         console.error("Error fetching schedule:", error);
@@ -164,9 +171,7 @@ export default {
     },
     async getTicket() {
       try {
-        const res = await axios.get(
-          `https://hkccinemas.azurewebsites.net/api/Tickets/${this.ticketId}`
-        );
+        const res = await getTicketById(this.ticketId);
         this.ticket = res.data;
       } catch (error) {
         console.error("Error fetching ticket:", error);
@@ -179,10 +184,7 @@ export default {
         this.seatIds.forEach((item) => {
           formData.append("seatIds[]", item);
         });
-        const res = await axios.post(
-          `https://hkccinemas.azurewebsites.net/GetSeatsByIds`,
-          formData
-        );
+        const res = await GetSeatsByIds(formData);
         this.seats = res.data;
       } catch (error) {
         console.error("Error fetching seats:", error);
@@ -199,13 +201,9 @@ export default {
         this.seatIds.forEach((item) => {
           formData.append("seatIds[]", item);
         });
-        const res = await axios.post(
-          "https://hkccinemas.azurewebsites.net/api/BookingUser",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-          }
-        );
+        const res = await createBookingUser(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
 
         clearInterval(this.intervalId);
         this.message = "Đặt vé thành công";
@@ -233,12 +231,9 @@ export default {
       this.$router.push("/myticket");
     },
     async uploadImageToServer(base64Image) {
-      const url = "https://hkccinemas.azurewebsites.net/api/ImageUpload/upload";
-
       const now = Date.now();
       const randomSixDigits = Math.floor(100000 + Math.random() * 900000);
       const fileName = `${now}_${randomSixDigits}.png`;
-      // Chuyển đổi base64 thành Blob
       const base64Data = base64Image.split(",")[1];
       const byteCharacters = atob(base64Data);
       const byteNumbers = new Array(byteCharacters.length);
@@ -250,16 +245,16 @@ export default {
       });
 
       const formData = new FormData();
-      formData.append("image", blob, fileName); // Gửi ảnh với tên file là image.png
+      formData.append("image", blob, fileName);
 
       try {
-        const response = await axios.post(url, formData, {
+        const response = await uploadImage(formData, {
           headers: {
             "Content-Type": "multipart/form-data",
           },
         });
 
-        return response.data.url; // Trả về đường dẫn hình ảnh đã được tải lên
+        return response.data.url;
       } catch (error) {
         console.error("Gửi ảnh thất bại:", error);
         throw error;
@@ -278,9 +273,9 @@ export default {
     },
     async sendMail(orderCode) {
       const qrcodeUrl = await this.generateQRCode(orderCode);
+
       const urlImg =
-        "https://hkccinemas.azurewebsites.net" +
-        (await this.uploadImageToServer(qrcodeUrl));
+        this.baseImageUrl + (await this.uploadImageToServer(qrcodeUrl));
       const email_template = `
     <div class="bg-white max-w-[640px] min-w-[500px]">
       <div class="py-[28px] px-[24px] border-b border-solid border-[#ccc]">
@@ -370,13 +365,9 @@ export default {
       formData.append("Body", email_template);
 
       try {
-        await axios.post(
-          "https://hkccinemas.azurewebsites.net/api/SendMail",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-          }
-        );
+        await sendMail(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
         console.log("Email đã được gửi thành công!");
       } catch (error) {
         console.error("Gửi email thất bại:", error);

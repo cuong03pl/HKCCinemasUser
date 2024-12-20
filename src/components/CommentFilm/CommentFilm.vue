@@ -46,6 +46,7 @@ import CommentFilmItem from "./CommentFilmItem.vue";
 import axios from "axios";
 import Menu from "../Menu/Menu.vue";
 import Button from "../Button/Button.vue";
+import { createComment, getCommentByFilmId } from "@/services/FetchAPI";
 export default {
   components: { CommentFilmItem, SubmitIcon, Images, Menu, Button },
   props: {
@@ -57,8 +58,8 @@ export default {
       comment_input: "",
     };
   },
-  created() {
-    this.getData();
+  async created() {
+    await this.getData();
   },
   watch: {
     filmId(newFilmId, oldFilmId) {
@@ -71,27 +72,23 @@ export default {
     },
   },
   methods: {
-    getData() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/getcommentbyfilmid/${this.filmId}`
-        )
-        .then((res) => (this.comments = res.data));
+    async getData() {
+      await getCommentByFilmId(this.filmId).then(
+        (res) => (this.comments = res.data)
+      );
     },
 
-    createComment() {
+    async createComment() {
       const formData = new FormData();
       formData.append("content", this.comment_input);
       formData.append("userID", this.user.id);
       formData.append("filmId", this.filmId);
-      axios
-        .post(`https://hkccinemas.azurewebsites.net/api/Comments`, formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        })
-        .then((res) => {
-          this.getData();
-          this.comment_input = "";
-        });
+      await createComment(formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      }).then((res) => {
+        this.getData();
+        this.comment_input = "";
+      });
     },
   },
 };

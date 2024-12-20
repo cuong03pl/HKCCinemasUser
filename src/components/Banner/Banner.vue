@@ -19,6 +19,7 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper";
 import BannerItem from "./BannerItem.vue";
 import axios from "axios";
+import { getTop5Film } from "@/services/FetchAPI";
 
 export default defineComponent({
   name: "swiper-example-navigation",
@@ -39,16 +40,14 @@ export default defineComponent({
       bannerItems: [],
     };
   },
-  created() {
-    this.loadData();
+  async created() {
+    await this.loadData();
   },
   methods: {
-    loadData() {
-      axios
-        .get("https://hkccinemas.azurewebsites.net/api/Films/getTop5")
-        .then((res) => {
-          this.bannerItems = res.data;
-        });
+    async loadData() {
+      await getTop5Film().then((res) => {
+        this.bannerItems = res.data;
+      });
     },
   },
 });

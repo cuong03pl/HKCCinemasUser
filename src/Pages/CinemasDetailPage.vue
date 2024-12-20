@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full min-h-[100vh]">
+  <div v-if="!isLoading" class="w-full h-full min-h-[100vh]">
     <!-- Thông tin rạp -->
     <div
       class="relative min-h-[440px] z-10 flex flex-wrap items-end bg-gray-900 pb-4 text-opacity-95 shadow-sm"
@@ -69,6 +69,7 @@
       </div>
     </div>
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
@@ -78,9 +79,22 @@ import CinemasInfo from "@/components/CinemasInfo/CinemasInfo.vue";
 import DateCard from "@/components/DateCard/DateCard.vue";
 import MovieCard from "@/components/MovieCard/MovieCard.vue";
 import axios from "axios";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import {
+  GetAllScheduleByShowDateAndCinemas,
+  GetAllShowDateByCinemasId,
+  getCinemasById,
+} from "@/services/FetchAPI";
 
 export default {
-  components: { LocateFilter, SearchIcon, CinemasInfo, DateCard, MovieCard },
+  components: {
+    LocateFilter,
+    SearchIcon,
+    CinemasInfo,
+    DateCard,
+    MovieCard,
+    Spinner,
+  },
   data() {
     return {
       cinemasId: this.$route.params.id,
@@ -89,42 +103,36 @@ export default {
       scheduleList: [],
       selectedId: null,
       selectSeats: [],
+      isLoading: true,
     };
   },
   methods: {
-    getCinemasById() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Cinemas/${this?.cinemasId}`
-        )
-        .then((res) => (this.cinemas = res.data));
+    async getCinemasById() {
+      await getCinemasById(this?.cinemasId).then(
+        (res) => (this.cinemas = res.data)
+      );
     },
-    getShowDateByCinemasId() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/ShowDates/GetAllShowDateByCinemasId/${this?.cinemasId}`
-        )
-        .then((res) => {
-          this.showDate = res.data;
-          this.getFilmsByShowDateAndCinemas(res.data[0]);
-        });
+    async getShowDateByCinemasId() {
+      await GetAllShowDateByCinemasId(this?.cinemasId).then(async (res) => {
+        this.showDate = res.data;
+        await this.getFilmsByShowDateAndCinemas(res.data[0]);
+      });
     },
-    getFilmsByShowDateAndCinemas(showDate) {
+    async getFilmsByShowDateAndCinemas(showDate) {
       this.selectedDate = showDate.date;
       const dateOnly = showDate.date.split("T")[0];
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Schedules/GetAllScheduleByShowDateAndCinemas/${this.cinemasId}?date=${dateOnly}`
-        )
-        .then((res) => {
+      await GetAllScheduleByShowDateAndCinemas(this.cinemasId, dateOnly).then(
+        (res) => {
           this.scheduleList = res.data;
           console.log(res);
-        });
+        }
+      );
     },
   },
-  created() {
-    this.getCinemasById();
-    this.getShowDateByCinemasId();
+  async created() {
+    await this.getCinemasById();
+    await this.getShowDateByCinemasId();
+    this.isLoading = false;
   },
 };
 </script>

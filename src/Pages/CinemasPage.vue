@@ -1,5 +1,8 @@
 <template>
-  <div class="max-w-[1000px] w-full h-full min-h-[100vh] py-5">
+  <div
+    v-if="!isLoading"
+    class="max-w-[1000px] w-full h-full min-h-[100vh] py-5"
+  >
     <!-- header -->
     <div class="">
       <div class="">
@@ -11,8 +14,6 @@
 
     <!-- content -->
     <div class="w-full border border-solid border-[#ccc] rounded-lg">
-      <!-- Filter -->
-
       <!-- cinemas list -->
       <div
         class="px-3 flex gap-5 py-[12px] border-b border-b-[#ccc] border-solid"
@@ -39,21 +40,6 @@
         </div>
       </div>
       <div class="h-[550px] overflow-scroll">
-        <!-- search -->
-        <!-- <div class="relative z-20 px-3 py-2">
-          <input
-            type="text"
-            placeholder="Tìm theo tên rạp ..."
-            class="block h-9 w-full outline-none items-center justify-center rounded border border-gray-200 bg-gray-50 py-1 pl-3 pr-10 text-sm"
-            value=""
-          /><span
-            class="absolute right-5 top-4 border-none opacity-50 outline-none"
-            aria-label="Search"
-          >
-            <SearchIcon class="w-4 h-4" />
-          </span>
-        </div> -->
-
         <!-- cinemas item -->
         <div class="">
           <CinemasInfo
@@ -65,6 +51,7 @@
       </div>
     </div>
   </div>
+  <Spinner v-if="isLoading" />
 </template>
 
 <script>
@@ -77,6 +64,11 @@ import ArrowDownIcon from "@/components/icons/ArrowDownIcon.vue";
 import LocateFilter from "@/components/Filter/LocateFilter.vue";
 import CinemasInfo from "@/components/CinemasInfo/CinemasInfo.vue";
 import axios from "axios";
+import Spinner from "@/components/Spinner/Spinner.vue";
+import {
+  getAllCinemasCategories,
+  GetCinemasByCategoryId,
+} from "@/services/FetchAPI";
 
 export default {
   components: {
@@ -89,37 +81,33 @@ export default {
     LocateFilter,
     CinemasInfo,
     Images,
+    Spinner,
   },
   data() {
     return {
       cinemasCategories: [],
       cinemasList: [],
       categorySelect: null,
+      isLoading: true,
     };
   },
-  created() {
-    this.getCinemasCategories();
+  async created() {
+    this.isLoading = true;
+    await this.getCinemasCategories();
+    this.isLoading = false;
   },
   methods: {
-    getCinemasCategories() {
-      axios
-        .get("https://hkccinemas.azurewebsites.net/api/CinemasCategories")
-        .then((res) => {
-          this.cinemasCategories = res.data;
-          this.getCinemasList(res.data[0].id);
-          console.log(res);
-        });
+    async getCinemasCategories() {
+      await getAllCinemasCategories().then(async (res) => {
+        this.cinemasCategories = res.data;
+        await this.getCinemasList(res.data[0].id);
+      });
     },
-    getCinemasList(categoryId) {
+    async getCinemasList(categoryId) {
       this.categorySelect = categoryId;
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Cinemas/GetCinemasByCategoryId/${categoryId}`
-        )
-        .then((res) => {
-          this.cinemasList = res.data;
-          console.log(res);
-        });
+      await GetCinemasByCategoryId(categoryId).then((res) => {
+        this.cinemasList = res.data;
+      });
     },
   },
 };

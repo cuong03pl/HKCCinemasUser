@@ -132,6 +132,13 @@ import Payment from "../Payment/Payment.vue";
 import axios from "axios";
 import Button from "../Button/Button.vue";
 import store from "@/store/store";
+import {
+  createBookingUser,
+  getProfile,
+  GetRoomById,
+  getShowdateById,
+  isAvailable,
+} from "@/services/FetchAPI";
 export default {
   components: { PrevIcon, ClearSeatIcon, Payment, Modal, Button },
   props: {
@@ -182,30 +189,21 @@ export default {
     },
 
     getShowDateById() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/ShowDates/${this?.data?.showDate.id}`
-        )
-        .then((res) => {
-          this.showDate = res.data.date;
-        });
+      getShowdateById(this?.data?.showDate.id).then((res) => {
+        this.showDate = res.data.date;
+      });
     },
     getRoomById() {
-      axios
-        .get(
-          `https://hkccinemas.azurewebsites.net/api/Rooms/${this.data?.room.id}`
-        )
-        .then((res) => {
-          this.room = res.data;
-        });
+      GetRoomById(this.data?.room.id).then((res) => {
+        this.room = res.data;
+      });
     },
-    GetCurrentUser() {
-      axios
-        .get("https://hkccinemas.azurewebsites.net/api/Account/profile", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`, // Gửi token JWT trong tiêu đề Authorization
-          },
-        })
+    async GetCurrentUser() {
+      await getProfile({
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
         .then((res) => {
           this.currentUser = res.data;
         })
@@ -213,6 +211,7 @@ export default {
           console.log(err);
         });
     },
+
     createBooking() {
       var formData = new FormData();
       formData.append("userId", this.currentUser.id);
@@ -222,14 +221,9 @@ export default {
           formData.append("seatIds[]", item.id);
         });
       }
-      axios
-        .post(
-          "https://hkccinemas.azurewebsites.net/api/BookingUser",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-          }
-        )
+      createBookingUser(formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
         .then((res) => {})
         .catch((err) => {
           if (err.response.status == 400) {
@@ -264,9 +258,7 @@ export default {
     async isAvailable() {
       try {
         const seatRequests = this.seats.map((seat) =>
-          axios.get(
-            `https://hkccinemas.azurewebsites.net/api/Seats/isAvailable/${seat.id}/${this.data?.id}`
-          )
+          isAvailable(seat.id, this.data?.id)
         );
         const responses = await Promise.all(seatRequests);
         const status = {};
