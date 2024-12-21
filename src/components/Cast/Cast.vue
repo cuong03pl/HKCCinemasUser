@@ -62,11 +62,12 @@ export default defineComponent({
   },
   methods: {
     async getData() {
-      await getActorByFimlId(this?.filmId)
-        .then((res) => {
-          this.casts = res.data;
-        })
-        .catch((res) => console.log(res));
+      try {
+        const res = await getActorByFimlId(this?.filmId);
+        this.casts = res.data;
+      } catch (error) {
+        console.error("Error fetching actors by film ID:", error);
+      }
     },
   },
 });

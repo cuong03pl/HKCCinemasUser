@@ -45,9 +45,12 @@ export default defineComponent({
   },
   methods: {
     async loadData() {
-      await getTop5Film().then((res) => {
+      try {
+        const res = await getTop5Film();
         this.bannerItems = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching top 5 films:", error);
+      }
     },
   },
 });

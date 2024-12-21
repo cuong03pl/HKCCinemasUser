@@ -63,12 +63,13 @@ export default defineComponent({
     },
   },
   methods: {
-    getData() {
-      getSimilarFilm(this.filmId)
-        .then((res) => {
-          this.similarFilms = res.data;
-        })
-        .catch((res) => console.log(res));
+    async getData() {
+      try {
+        const res = await getSimilarFilm(this.filmId);
+        this.similarFilms = res.data;
+      } catch (error) {
+        console.log(error);
+      }
     },
   },
 });

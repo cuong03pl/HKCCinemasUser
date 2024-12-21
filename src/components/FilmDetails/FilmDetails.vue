@@ -90,8 +90,8 @@ export default {
       return store.state.user.user;
     },
   },
-  created() {
-    this.isFavourited();
+  async created() {
+    await this.isFavourited();
   },
   watch: {
     "$route.params.id": function (newValue, oldValue) {
@@ -103,30 +103,42 @@ export default {
   },
   methods: {
     convertTime,
-    handelAddFavourite(filmId) {
+
+    async handelAddFavourite(filmId) {
       const formData = new FormData();
       formData.append("userID", this.user.id);
       formData.append("filmId", filmId);
-      createFavourites(formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      }).then((res) => {
-        this.isFavourited();
-      });
+
+      try {
+        await createFavourites(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        await this.isFavourited();
+      } catch (error) {
+        console.error("Error adding favourite:", error);
+      }
     },
-    handelRemoveFavourite(filmId) {
-      deleteFavourite(filmId, this.user.id)
-        .then((res) => {
-          this.isFavourited();
-        })
-        .catch((err) => console.log(err));
+
+    async handelRemoveFavourite(filmId) {
+      try {
+        await deleteFavourite(filmId, this.user.id);
+        await this.isFavourited();
+      } catch (error) {
+        console.error("Error removing favourite:", error);
+      }
     },
-    isFavourited() {
-      isFavourited(this.$route.params.id, this.user?.id).then((res) => {
+
+    async isFavourited() {
+      try {
+        const res = await isFavourited(this.$route.params.id, this.user?.id);
         if (res.data) this.isSelected = true;
         else this.isSelected = false;
-      });
+      } catch (error) {
+        console.error("Error checking favourite status:", error);
+      }
     },
   },
+
   mounted() {},
 };
 </script>

@@ -118,20 +118,29 @@ export default {
       this.$refs.modal.handleCloseModal();
     },
 
-    getCategoryFilm() {
-      getAllCategoriesByFilmId(this.data?.film?.id).then((res) => {
+    async getCategoryFilm() {
+      try {
+        const res = await getAllCategoriesByFilmId(this.data?.film?.id);
         this.categoryFilms = res.data;
-      });
+      } catch (error) {
+        console.error("Failed to fetch category films:", error);
+      }
     },
-    getSeatByRoomId() {
-      GetSeatByRoomId(this?.data.room.id).then((res) => {
+    async getSeatByRoomId() {
+      try {
+        const res = await GetSeatByRoomId(this?.data.room.id);
         this.seats = res.data;
-      });
+      } catch (error) {
+        console.error("Failed to fetch seats:", error);
+      }
     },
-    getTicketByScheduleId() {
-      GetTicketByScheduleId(this?.data.id).then((res) => {
+    async getTicketByScheduleId() {
+      try {
+        const res = await GetTicketByScheduleId(this?.data.id);
         this.ticket = res.data;
-      });
+      } catch (error) {
+        console.error("Failed to fetch ticket:", error);
+      }
     },
     async getSchedule() {
       try {
@@ -142,8 +151,7 @@ export default {
         );
         this.scheduleId = response.id;
       } catch (error) {
-        this.error = "Failed to fetch data";
-        console.error(error);
+        console.error("Failed to fetch schedule:", error);
       }
     },
 

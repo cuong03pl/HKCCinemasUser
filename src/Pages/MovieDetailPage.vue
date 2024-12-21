@@ -127,32 +127,36 @@ export default {
   },
   methods: {
     async getData() {
-      await getFilmById(this.$route.params.id)
-        .then((res) => {
-          this.filmData = res.data;
-        })
-        .catch((res) => console.log(res));
+      try {
+        const res = await getFilmById(this.$route.params.id);
+        this.filmData = res.data;
+      } catch (error) {
+        console.error("Error fetching film data:", error);
+      }
     },
     async getShowDateByFilmId() {
-      await GetShowDatesByFilmId(this.$route.params.id)
-        .then((res) => {
-          this.showDate = res?.data;
-          this.getScheduleByShowDateAndFilm(res?.data[0]);
-        })
-        .catch((res) => console.log(res));
+      try {
+        const res = await GetShowDatesByFilmId(this.$route.params.id);
+        this.showDate = res?.data;
+        this.getScheduleByShowDateAndFilm(this.showDate[0]);
+      } catch (error) {
+        console.error("Error fetching show dates:", error);
+      }
     },
     async getScheduleByShowDateAndFilm(showDate) {
       const dateOnly = showDate.date.split("T")[0];
       this.selectedDate = showDate.date;
 
-      await GetScheduleByShowDateAndFilm(this.$route.params.id, dateOnly)
-        .then((res) => {
-          this.scheduleList = res.data;
-          console.log(res);
-        })
-        .catch((error) => {
-          console.error("Error fetching schedules:", error);
-        });
+      try {
+        const res = await GetScheduleByShowDateAndFilm(
+          this.$route.params.id,
+          dateOnly
+        );
+        this.scheduleList = res.data;
+        console.log(res);
+      } catch (error) {
+        console.error("Error fetching schedules:", error);
+      }
     },
 
     handleOpenModal() {

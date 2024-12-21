@@ -53,9 +53,12 @@ export default {
   },
   methods: {
     async getData() {
-      await getFavouritesByUserId(this.user?.id).then((res) => {
+      try {
+        const res = await getFavouritesByUserId(this.user?.id);
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching favourites:", error);
+      }
     },
   },
 };

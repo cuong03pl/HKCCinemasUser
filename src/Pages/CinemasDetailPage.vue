@@ -108,27 +108,40 @@ export default {
   },
   methods: {
     async getCinemasById() {
-      await getCinemasById(this?.cinemasId).then(
-        (res) => (this.cinemas = res.data)
-      );
+      try {
+        const res = await getCinemasById(this?.cinemasId);
+        this.cinemas = res.data;
+      } catch (error) {
+        console.error("Failed to fetch cinemas:", error);
+      }
     },
+
     async getShowDateByCinemasId() {
-      await GetAllShowDateByCinemasId(this?.cinemasId).then(async (res) => {
+      try {
+        const res = await GetAllShowDateByCinemasId(this?.cinemasId);
         this.showDate = res.data;
-        await this.getFilmsByShowDateAndCinemas(res.data[0]);
-      });
+
+        await this.getFilmsByShowDateAndCinemas(this.showDate[0]);
+      } catch (error) {
+        console.error("Failed to fetch show dates:", error);
+      }
     },
+
     async getFilmsByShowDateAndCinemas(showDate) {
-      this.selectedDate = showDate.date;
-      const dateOnly = showDate.date.split("T")[0];
-      await GetAllScheduleByShowDateAndCinemas(this.cinemasId, dateOnly).then(
-        (res) => {
-          this.scheduleList = res.data;
-          console.log(res);
-        }
-      );
+      try {
+        this.selectedDate = showDate.date;
+        const dateOnly = showDate.date.split("T")[0];
+        const res = await GetAllScheduleByShowDateAndCinemas(
+          this.cinemasId,
+          dateOnly
+        );
+        this.scheduleList = res.data;
+      } catch (error) {
+        console.error("Failed to fetch films:", error);
+      }
     },
   },
+
   async created() {
     await this.getCinemasById();
     await this.getShowDateByCinemasId();

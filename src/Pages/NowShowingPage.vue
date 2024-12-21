@@ -50,9 +50,12 @@ export default {
   },
   methods: {
     async getData() {
-      await GetNowShowingFilms().then((res) => {
+      try {
+        const res = await GetNowShowingFilms();
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching films:", error);
+      }
     },
   },
 };

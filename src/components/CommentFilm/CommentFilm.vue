@@ -73,9 +73,12 @@ export default {
   },
   methods: {
     async getData() {
-      await getCommentByFilmId(this.filmId).then(
-        (res) => (this.comments = res.data)
-      );
+      try {
+        const res = await getCommentByFilmId(this.filmId);
+        this.comments = res.data;
+      } catch (error) {
+        console.error("Error fetching comments:", error);
+      }
     },
 
     async createComment() {
@@ -83,12 +86,16 @@ export default {
       formData.append("content", this.comment_input);
       formData.append("userID", this.user.id);
       formData.append("filmId", this.filmId);
-      await createComment(formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      }).then((res) => {
-        this.getData();
+
+      try {
+        await createComment(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        await this.getData();
         this.comment_input = "";
-      });
+      } catch (error) {
+        console.error("Error creating comment:", error);
+      }
     },
   },
 };

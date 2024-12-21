@@ -24,16 +24,17 @@ export default {
       genresList: [],
     };
   },
-  mounted() {
-    this.getData();
+  async mounted() {
+    await this.getData();
   },
   methods: {
-    getData() {
-      getAllCategoriesByFilmId(this?.filmId)
-        .then((res) => {
-          this.genresList = res.data;
-        })
-        .catch((res) => console.log(res));
+    async getData() {
+      try {
+        const res = await getAllCategoriesByFilmId(this?.filmId);
+        this.genresList = res.data;
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      }
     },
   },
 };

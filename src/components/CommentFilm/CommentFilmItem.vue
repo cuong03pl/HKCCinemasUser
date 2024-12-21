@@ -100,10 +100,10 @@ export default {
         const response = await getUserById(this.data?.userID);
         this.user = response?.data;
       } catch (error) {
-        this.error = "Failed to fetch data";
-        console.error(error);
+        console.error("Failed to fetch user data", error);
       }
     },
+
     async checkCommentCurrentUser() {
       try {
         const response = await checkCommentCurrentUser({
@@ -114,22 +114,23 @@ export default {
         });
         this.isCommentUser = response.data;
       } catch (error) {
-        this.error = "Failed to fetch data";
-        console.error(error);
+        console.error("Failed to check comment", error);
       }
     },
+
     async handleDeleteComment() {
       try {
-        const response = await deleteComment(this.data?.id);
+        await deleteComment(this.data?.id);
         this.$emit("getData");
       } catch (error) {
-        this.error = "Failed to fetch data";
-        console.error(error);
+        console.error("Failed to delete comment", error);
       }
     },
+
     handleMenuComment() {
-      this.show = !this;
+      this.showMenu = !this.showMenu;
     },
+
     randomAvatar,
     convertTime,
   },

@@ -47,11 +47,14 @@ export default {
   },
   methods: {
     async getData() {
-      await SearchFilm({
-        params: { Keyword: this.q },
-      }).then((res) => {
+      try {
+        const res = await SearchFilm({
+          params: { Keyword: this.q },
+        });
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching films:", error);
+      }
     },
   },
 };

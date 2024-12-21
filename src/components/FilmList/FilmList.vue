@@ -55,14 +55,17 @@ export default defineComponent({
       films: [],
     };
   },
-  created() {
-    this.getData();
+  async created() {
+    await this.getData();
   },
   methods: {
-    getData() {
-      getFilmList(this.params).then((res) => {
+    async getData() {
+      try {
+        const res = await getFilmList(this.params);
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching film list:", error);
+      }
     },
   },
 });

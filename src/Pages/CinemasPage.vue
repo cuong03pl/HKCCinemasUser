@@ -98,16 +98,23 @@ export default {
   },
   methods: {
     async getCinemasCategories() {
-      await getAllCinemasCategories().then(async (res) => {
+      try {
+        const res = await getAllCinemasCategories();
         this.cinemasCategories = res.data;
-        await this.getCinemasList(res.data[0].id);
-      });
+        await this.getCinemasList(this.cinemasCategories[0].id);
+      } catch (error) {
+        console.error("Failed to fetch cinemas categories:", error);
+      }
     },
+
     async getCinemasList(categoryId) {
-      this.categorySelect = categoryId;
-      await GetCinemasByCategoryId(categoryId).then((res) => {
+      try {
+        this.categorySelect = categoryId;
+        const res = await GetCinemasByCategoryId(categoryId);
         this.cinemasList = res.data;
-      });
+      } catch (error) {
+        console.error("Failed to fetch cinemas list:", error);
+      }
     },
   },
 };

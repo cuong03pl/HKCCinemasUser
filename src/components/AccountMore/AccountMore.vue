@@ -87,18 +87,17 @@ export default {
   },
   methods: {
     async GetCurrentUser() {
-      await getProfile({
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      })
-        .then((res) => {
-          this.currentUser = res.data;
-          this.$store.commit("setUser", res.data);
-        })
-        .catch((err) => {
-          console.log(err);
+      try {
+        const res = await getProfile({
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         });
+        this.currentUser = res.data;
+        this.$store.commit("setUser", res.data);
+      } catch (err) {
+        console.error("Error fetching user profile:", err);
+      }
     },
     randomAvatar,
     handleLogOut() {

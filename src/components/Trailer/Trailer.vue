@@ -38,12 +38,13 @@ export default {
     },
   },
   methods: {
-    getData() {
-      getTrailerById(this.filmId)
-        .then((res) => {
-          this.trailers = res.data;
-        })
-        .catch((res) => console.log(res));
+    async getData() {
+      try {
+        const res = await getTrailerById(this.filmId);
+        this.trailers = res.data;
+      } catch (error) {
+        console.log(error);
+      }
     },
   },
 };

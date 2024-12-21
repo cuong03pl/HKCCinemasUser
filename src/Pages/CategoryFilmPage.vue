@@ -38,9 +38,12 @@ export default {
   },
   methods: {
     async getData() {
-      await getAllFilmByCategory(this.$route.params.id).then((res) => {
+      try {
+        const res = await getAllFilmByCategory(this.$route.params.id);
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error(error);
+      }
     },
   },
 };

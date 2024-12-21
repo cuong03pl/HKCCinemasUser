@@ -56,9 +56,12 @@ export default {
   },
   methods: {
     async getData() {
-      await getMyTickets(this.user?.id).then((res) => {
+      try {
+        const res = await getMyTickets(this.user?.id);
         this.tickets = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching tickets:", error);
+      }
     },
   },
 };

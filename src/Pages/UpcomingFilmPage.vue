@@ -65,9 +65,12 @@ export default {
   },
   methods: {
     async getData() {
-      await GetUpcomingFilms().then((res) => {
+      try {
+        const res = await GetUpcomingFilms();
         this.films = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching upcoming films:", error);
+      }
     },
   },
 };

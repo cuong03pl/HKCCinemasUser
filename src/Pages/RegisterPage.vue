@@ -168,20 +168,25 @@ export default {
       this.$refs.modal.handleCloseModal();
     },
     async registerAccount() {
-      var formData = new FormData();
-      formData.append("email", this.email);
-      formData.append("username", this.username);
-      formData.append("password", this.password);
-      formData.append("confirmpassword", this.confirmPassword);
-      await register(formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      })
-        .then((res) => {
-          this.$refs.modal.handleOpenModal();
-          this.errors = {};
-          this.message = res.data[0].description || res.data;
-        })
-        .catch((err) => (this.errors = err.response.data.errors));
+      try {
+        const formData = new FormData();
+        formData.append("email", this.email);
+        formData.append("username", this.username);
+        formData.append("password", this.password);
+        formData.append("confirmpassword", this.confirmPassword);
+
+        const res = await register(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+
+        this.$refs.modal.handleOpenModal();
+        this.errors = {};
+        this.message = res.data[0].description || res.data;
+      } catch (err) {
+        this.errors = err.response?.data?.errors || {
+          general: "An error occurred",
+        };
+      }
     },
   },
 };

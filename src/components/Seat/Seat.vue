@@ -188,49 +188,54 @@ export default {
       this.total = this.seatArray.length * this.ticket.price;
     },
 
-    getShowDateById() {
-      getShowdateById(this?.data?.showDate.id).then((res) => {
+    async getShowDateById() {
+      try {
+        const res = await getShowdateById(this?.data?.showDate.id);
         this.showDate = res.data.date;
-      });
+      } catch (error) {
+        console.error("Error fetching show date:", error);
+      }
     },
-    getRoomById() {
-      GetRoomById(this.data?.room.id).then((res) => {
+    async getRoomById() {
+      try {
+        const res = await GetRoomById(this.data?.room.id);
         this.room = res.data;
-      });
+      } catch (error) {
+        console.error("Error fetching room:", error);
+      }
     },
     async GetCurrentUser() {
-      await getProfile({
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      })
-        .then((res) => {
-          this.currentUser = res.data;
-        })
-        .catch((err) => {
-          console.log(err);
+      try {
+        const res = await getProfile({
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
         });
+        this.currentUser = res.data;
+      } catch (err) {
+        console.error("Error fetching current user:", err);
+      }
     },
 
-    createBooking() {
-      var formData = new FormData();
-      formData.append("userId", this.currentUser.id);
-      formData.append("ticketId", this.ticket.id);
-      if (this.seatArray) {
-        this.seatArray?.forEach((item) => {
-          formData.append("seatIds[]", item.id);
+    async createBooking() {
+      try {
+        const formData = new FormData();
+        formData.append("userId", this.currentUser.id);
+        formData.append("ticketId", this.ticket.id);
+        this.seatArray?.forEach((item) =>
+          formData.append("seatIds[]", item.id)
+        );
+
+        await createBookingUser(formData, {
+          headers: { "Content-Type": "multipart/form-data" },
         });
+      } catch (err) {
+        if (err.response?.status === 400) {
+          this.message = "Vui lòng nhập đầy đủ thông tin";
+          this.toggleModalMessage = true;
+        }
+        console.error("Error creating booking:", err);
       }
-      createBookingUser(formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      })
-        .then((res) => {})
-        .catch((err) => {
-          if (err.response.status == 400) {
-            this.message = "Vui lòng nhập đầy đủ thông tin";
-            this.toggleModalMessage = true;
-          }
-        });
     },
     handleRemoveSeat() {
       this.seatArray = [];
