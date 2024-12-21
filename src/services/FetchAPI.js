@@ -2,7 +2,7 @@ import { deleteMethod, get, post, put } from "@/utils/request";
 
 // get all
 export const getAllFilmByCategory = async (id) => {
-  const res = await get("Films/GetAllFilmByCategory", id);
+  const res = await get(`Films/GetAllFilmByCategory/${id}`);
   return res;
 };
 export const getFilmList = async (params) => {

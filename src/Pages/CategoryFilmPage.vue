@@ -13,11 +13,6 @@
         <FilmItem :data="item" />
       </div>
     </div>
-    <!-- pagination -->
-
-    <div class="mt-5 flex justify-center">
-      <Pagination />
-    </div>
   </div>
 </template>
 
@@ -41,6 +36,7 @@ export default {
       try {
         const res = await getAllFilmByCategory(this.$route.params.id);
         this.films = res.data;
+        console.log(res);
       } catch (error) {
         console.error(error);
       }

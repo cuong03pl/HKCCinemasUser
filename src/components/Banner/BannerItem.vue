@@ -1,6 +1,9 @@
 <template>
   <div class="relative">
-    <router-link class="w-full flex flex-col items-center h-[400px]" to="/abcd">
+    <router-link
+      class="w-full flex flex-col items-center h-[400px]"
+      :to="`/movie/${data.id}`"
+    >
       <img
         class="h-full w-full object-cover"
         :src="`https://hkccinemas.azurewebsites.net/${data.image}`"
