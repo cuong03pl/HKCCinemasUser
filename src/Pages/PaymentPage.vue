@@ -131,19 +131,14 @@ export default {
       return Array.isArray(seats) ? seats : [seats];
     },
     user() {
-      return store.state.user;
+      return store.state.user.user;
     },
   },
   async mounted() {
-    try {
-      await this.getSchedule();
-      await this.getTicket();
-      await this.getSeats();
-      await this.createBooking();
-      // await this.checkPay();
-    } catch (error) {
-      console.error("Error during mounted lifecycle:", error);
-    }
+    await this.getSchedule();
+    await this.getTicket();
+    await this.getSeats();
+    await this.checkPay();
   },
   data() {
     return {
@@ -194,9 +189,8 @@ export default {
       try {
         const orderCode = generateOrderCode();
         const formData = new FormData();
-
         formData.append("orderCode", orderCode);
-        formData.append("userId", this.user.user.id);
+        formData.append("userId", this.user.id);
         formData.append("ticketId", this.ticket.id);
         this.seatIds.forEach((item) => {
           formData.append("seatIds[]", item);
@@ -216,7 +210,7 @@ export default {
     async checkPay() {
       this.intervalId = setInterval(async () => {
         try {
-          const paymentSuccess = await this.checkPayment();
+          const paymentSuccess = await checkPayment();
           if (paymentSuccess) {
             clearInterval(this.intervalId);
             await this.createBooking();
@@ -224,7 +218,7 @@ export default {
         } catch (error) {
           console.error("Error checking payment:", error);
         }
-      }, 3000);
+      }, 500);
     },
 
     handleCloseModal() {
@@ -360,7 +354,7 @@ export default {
     </div>`;
 
       const formData = new FormData();
-      formData.append("To", "cuongculebarca@gmail.com");
+      formData.append("To", this.user.email);
       formData.append("Subject", "Xác nhận vé xem phim");
       formData.append("Body", email_template);
 

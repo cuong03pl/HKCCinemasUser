@@ -22,6 +22,7 @@ export const checkPayment = async () => {
       "https://script.google.com/macros/s/AKfycbwD1OGE8C50pUY6BzmGVw-r46ncJvRqGGgTJjQBm3nfTOZW2JNfXEHZSlOP0r79ILRbtQ/exec"
     );
     const data = response.data.data[response.data.data.length - 1];
+
     return AMOUNT == data["Giá trị"] && data["Mô tả"].includes(ADDINFO);
   } catch (error) {
     console.error("Fetch error details:", error);

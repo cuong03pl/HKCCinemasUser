@@ -1,4 +1,5 @@
-import { createStore } from "vuex"; // Import createStore from Vuex
+import { createStore } from "vuex";
+import createPersistedState from "vuex-persistedstate";
 import { userStore } from "./UserStore";
 import { bookingStore } from "./BookingStore";
 export default createStore({
@@ -6,4 +7,5 @@ export default createStore({
     user: userStore,
     booking: bookingStore,
   },
+  plugins: [createPersistedState()],
 });

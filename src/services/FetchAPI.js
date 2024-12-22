@@ -57,7 +57,7 @@ export const GetUpcomingFilms = async (params) => {
   return res;
 };
 export const GetSeatsByIds = async (params) => {
-  const res = await post("GetSeatsByIds", params);
+  const res = await post("Seats/GetSeatsByIds", params);
   return res;
 };
 export const getTop5Film = async (params) => {
@@ -208,7 +208,7 @@ export const checkCommentCurrentUser = async (params) => {
 };
 
 export const isAvailable = async (seatId, id, params) => {
-  const res = await get(`Seats/isAvailable`, params);
+  const res = await get(`Seats/isAvailable/${seatId}/${id}`, params);
   return res;
 };
 
