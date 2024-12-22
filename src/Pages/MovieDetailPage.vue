@@ -27,7 +27,7 @@
           </div>
 
           <div
-            class="w-full border border-solid border-[#ccc] rounded-lg min-h-[540px] py-4"
+            class="w-full border border-solid border-[#ccc] rounded-lg min-h-[540px] pt-4"
           >
             <div class="">
               <div class="pb-[8px]">
@@ -44,12 +44,18 @@
               <div class="">
                 <MovieCard
                   class="border-t border-solid border-[#ccc]"
-                  v-for="(item, index) in scheduleList"
+                  v-for="(item, index) in scheduleList.slice(0, currentCount)"
                   :key="index"
                   :data="item"
                 />
               </div>
             </div>
+            <button
+              class="flex items-center justify-center bg-[#ccc] py-4 w-full rounded-b-md"
+              @click="handleSeeMore"
+            >
+              See More
+            </button>
           </div>
         </div>
       </div>
@@ -110,6 +116,8 @@ export default {
       showDate: [],
       scheduleList: [],
       isLoading: true,
+      count: 0,
+      currentCount: 4,
     };
   },
   async created() {
@@ -153,17 +161,24 @@ export default {
           dateOnly
         );
         this.scheduleList = res.data;
-        console.log(res);
+        this.count = res.data.length ?? 0;
       } catch (error) {
         console.error("Error fetching schedules:", error);
       }
     },
-
     handleOpenModal() {
       this.$refs.modal.handleOpenModal();
     },
     handleCloseModal() {
       this.$refs.modal.handleCloseModal();
+    },
+    handleSeeMore() {
+      if (this.currentCount === this.count) {
+        this.currentCount = 4;
+      } else {
+        this.currentCount = this.count;
+      }
+      console.log(this.count);
     },
   },
 };
