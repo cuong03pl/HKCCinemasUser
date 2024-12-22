@@ -27,7 +27,13 @@ export const routes = [
       { path: "/search", component: SearchPage },
       { path: "/category/:id", component: CategoryFilmPage },
       { path: "/favourite", component: FavouritePage },
-      { path: "/pay", component: PaymentPage, name: "pay" },
+      {
+        path: "/pay",
+        component: PaymentPage,
+        name: "pay",
+        meta: { requiresAuth: true },
+      },
+
       { path: "/myticket", component: MyTicketPage },
     ],
   },

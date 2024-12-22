@@ -122,7 +122,7 @@ import Button from "@/components/Button/Button.vue";
 import HidePasswordIcon from "@/components/icons/HidePasswordIcon.vue";
 import ShowPasswordIcon from "@/components/icons/ShowPasswordIcon.vue";
 import { RouterLink } from "vue-router";
-import axios from "axios";
+
 import Modal from "@/components/Modal/Modal.vue";
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
 import { register } from "@/services/FetchAPI";

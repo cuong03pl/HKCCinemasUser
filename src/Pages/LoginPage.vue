@@ -81,7 +81,7 @@ import HidePasswordIcon from "@/components/icons/HidePasswordIcon.vue";
 import ShowPasswordIcon from "@/components/icons/ShowPasswordIcon.vue";
 import Modal from "@/components/Modal/Modal.vue";
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
-import axios from "axios";
+
 import router from "@/router";
 import { getProfile, Login } from "@/services/FetchAPI";
 export default {

@@ -78,7 +78,7 @@
 import { convertTime, convertTimeSpan } from "@/config/functions";
 import Modal from "../Modal/Modal.vue";
 import Seat from "../Seat/Seat.vue";
-import axios from "axios";
+
 import Button from "../Button/Button.vue";
 import store from "@/store/store";
 import {

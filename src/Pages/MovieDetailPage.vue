@@ -79,7 +79,7 @@ import SimilarFilm from "@/components/SimilarFilm/SimilarFilm.vue";
 import Modal from "@/components/Modal/Modal.vue";
 import Seat from "@/components/Seat/Seat.vue";
 import CommentFilm from "@/components/CommentFilm/CommentFilm.vue";
-import axios from "axios";
+
 import DateCard from "@/components/DateCard/DateCard.vue";
 import MovieCard from "@/components/MovieCard/MovieCard.vue";
 import Spinner from "@/components/Spinner/Spinner.vue";

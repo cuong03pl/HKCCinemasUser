@@ -43,7 +43,6 @@
 import Images from "../Images/Images.vue";
 import SubmitIcon from "../icons/SubmitIcon.vue";
 import CommentFilmItem from "./CommentFilmItem.vue";
-import axios from "axios";
 import Menu from "../Menu/Menu.vue";
 import Button from "../Button/Button.vue";
 import { createComment, getCommentByFilmId } from "@/services/FetchAPI";

@@ -27,7 +27,7 @@ import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import Spinner from "@/components/Spinner/Spinner.vue";
 import { getFavouritesByUserId } from "@/services/FetchAPI";
-import axios from "axios";
+
 export default {
   components: { FilmItem, Pagination, Spinner },
   async mounted() {

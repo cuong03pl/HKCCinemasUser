@@ -18,7 +18,6 @@
 
 <script>
 import { getTrailerById } from "@/services/FetchAPI";
-import axios from "axios";
 
 export default {
   props: {

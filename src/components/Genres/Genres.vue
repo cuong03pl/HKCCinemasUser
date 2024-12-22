@@ -13,7 +13,6 @@
 
 <script>
 import { getAllCategoriesByFilmId } from "@/services/FetchAPI";
-import axios from "axios";
 
 export default {
   props: {

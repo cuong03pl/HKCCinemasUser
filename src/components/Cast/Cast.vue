@@ -27,7 +27,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import CastItem from "./CastItem.vue";
-import axios from "axios";
 import { getActorByFimlId } from "@/services/FetchAPI";
 
 export default defineComponent({

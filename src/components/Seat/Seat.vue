@@ -129,7 +129,7 @@ import ClearSeatIcon from "../icons/ClearSeatIcon.vue";
 import PrevIcon from "../icons/PrevIcon.vue";
 import Modal from "../Modal/Modal.vue";
 import Payment from "../Payment/Payment.vue";
-import axios from "axios";
+
 import Button from "../Button/Button.vue";
 import store from "@/store/store";
 import {

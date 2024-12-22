@@ -45,7 +45,6 @@
 <script>
 import { convertTime, randomAvatar } from "@/config/functions";
 import Images from "../Images/Images.vue";
-import axios from "axios";
 import MoreIcon from "../icons/MoreIcon.vue";
 import { Tippy } from "vue-tippy";
 import Menu from "../Menu/Menu.vue";

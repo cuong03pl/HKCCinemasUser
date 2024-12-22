@@ -27,7 +27,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import Images from "../Images/Images.vue";
-import axios from "axios";
+
 import FilmItem from "../FilmList/FilmItem.vue";
 import { getSimilarFilm } from "@/services/FetchAPI";
 

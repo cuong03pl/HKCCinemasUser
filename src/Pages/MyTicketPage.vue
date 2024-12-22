@@ -26,7 +26,7 @@
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Ticket from "@/components/Ticket/Ticket.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
-import axios from "axios";
+
 import store from "@/store/store";
 import Spinner from "@/components/Spinner/Spinner.vue";
 import { getMyTickets } from "@/services/FetchAPI";

@@ -20,7 +20,7 @@
 import FilmItem from "@/components/FilmList/FilmItem.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import { getAllFilmByCategory } from "@/services/FetchAPI";
-import axios from "axios";
+
 export default {
   components: { FilmItem, Pagination },
   async mounted() {

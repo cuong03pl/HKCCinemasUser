@@ -29,7 +29,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import FilmItem from "./FilmItem.vue";
-import axios from "axios";
+
 import { getFilmList } from "@/services/FetchAPI";
 
 export default defineComponent({

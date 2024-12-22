@@ -44,7 +44,7 @@ import PauseCircleIcon from "@/components/icons/PauseCircleIcon.vue";
 import Pagination from "@/components/Pagination/Pagination.vue";
 import SearchIcon from "@/components/icons/SearchIcon.vue";
 import FilmItem from "@/components/FilmList/FilmItem.vue";
-import axios from "axios";
+
 import { GetUpcomingFilms } from "@/services/FetchAPI";
 
 export default {

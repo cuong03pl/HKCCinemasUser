@@ -18,7 +18,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper";
 import BannerItem from "./BannerItem.vue";
-import axios from "axios";
 import { getTop5Film } from "@/services/FetchAPI";
 
 export default defineComponent({

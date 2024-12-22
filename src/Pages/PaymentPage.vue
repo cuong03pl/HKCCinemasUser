@@ -101,7 +101,7 @@ import {
   convertVND,
   generateOrderCode,
 } from "@/config/functions";
-import axios from "axios";
+
 import NotifyModal from "@/components/Modal/NotifyModal.vue";
 import Modal from "@/components/Modal/Modal.vue";
 import router from "@/router";

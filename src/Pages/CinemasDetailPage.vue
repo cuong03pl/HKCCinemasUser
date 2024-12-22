@@ -78,7 +78,7 @@ import SearchIcon from "@/components/icons/SearchIcon.vue";
 import CinemasInfo from "@/components/CinemasInfo/CinemasInfo.vue";
 import DateCard from "@/components/DateCard/DateCard.vue";
 import MovieCard from "@/components/MovieCard/MovieCard.vue";
-import axios from "axios";
+
 import Spinner from "@/components/Spinner/Spinner.vue";
 import {
   GetAllScheduleByShowDateAndCinemas,

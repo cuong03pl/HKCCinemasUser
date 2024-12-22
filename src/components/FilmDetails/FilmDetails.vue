@@ -64,7 +64,7 @@ import Director from "../Director/Director.vue";
 import Genres from "../Genres/Genres.vue";
 import FavouriteIcon from "../icons/FavouriteIcon.vue";
 import { convertTime } from "../../config/functions";
-import axios from "axios";
+
 import store from "@/store/store";
 import {
   createFavourites,

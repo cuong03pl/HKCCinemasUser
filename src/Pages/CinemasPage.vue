@@ -63,7 +63,7 @@ import LocateIcon from "@/components/icons/LocateIcon.vue";
 import ArrowDownIcon from "@/components/icons/ArrowDownIcon.vue";
 import LocateFilter from "@/components/Filter/LocateFilter.vue";
 import CinemasInfo from "@/components/CinemasInfo/CinemasInfo.vue";
-import axios from "axios";
+
 import Spinner from "@/components/Spinner/Spinner.vue";
 import {
   getAllCinemasCategories,

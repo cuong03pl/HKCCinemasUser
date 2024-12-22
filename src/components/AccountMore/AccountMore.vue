@@ -30,7 +30,6 @@
 <script>
 import Images from "../Images/Images.vue";
 import Button from "../Button/Button.vue";
-import axios from "axios";
 import { randomAvatar } from "../../config/functions";
 import { Tippy } from "vue-tippy";
 import Menu from "../Menu/Menu.vue";
