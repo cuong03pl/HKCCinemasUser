@@ -200,7 +200,7 @@ export default {
         });
 
         clearInterval(this.intervalId);
-        this.message = "Đặt vé thành công";
+        this.message = "Đặt vé thành công. Vui lòng đăng nhập email lấy mã QR.";
         await this.sendMail(orderCode);
         this.$refs.modal.handleOpenModal();
       } catch (error) {

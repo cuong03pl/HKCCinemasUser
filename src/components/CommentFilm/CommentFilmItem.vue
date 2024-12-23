@@ -68,10 +68,6 @@ export default {
           to: null,
           action: this.handleDeleteComment,
         },
-        {
-          title: "Sửa",
-          to: null,
-        },
       ],
       menuDataOtherUser: [
         {

@@ -11,6 +11,7 @@
       ></Images>
       <input
         v-model="comment_input"
+        @keyup.enter="createComment"
         placeholder="Nhập bình luận"
         class="w-full mx-5 bg-[#8b7b7b3b] px-3 rounded-xl min-h-full block text-textPrimary outline-none border-none"
       />

@@ -22,11 +22,9 @@
             </div>
           </div>
           <div class="font-semibold text-textPrimary">
-            <a
-              class="text"
-              href="/cinema/kingdom-of-the-planet-of-the-apes-23705"
-              >{{ data?.film?.title }}</a
-            >
+            <a class="text" :href="`/movie/${data?.film?.id}`">{{
+              data?.film?.title
+            }}</a>
           </div>
           <div class="flex mt-1">
             <div
